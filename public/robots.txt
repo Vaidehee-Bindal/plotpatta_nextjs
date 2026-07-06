@@ -1,0 +1,20 @@
+User-agent: *
+Allow: /
+
+# Block listing pages
+Disallow: /post-plot
+Disallow: /post-bigchunk-property
+Disallow: /post-hotdeal
+
+# Optional account pages
+Disallow: /login
+Disallow: /signup
+Disallow: /dashboard
+Disallow: /profile
+
+# Optional filter blocking
+Disallow: /*&*
+Disallow: /*sort=
+Disallow: /*postedBy=
+
+Sitemap: https://plotpatta.com/sitemap.xml
