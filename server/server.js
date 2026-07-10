@@ -19,7 +19,7 @@ app.use(express.json());
 
 // ✅ Supabase client (FIXED ENV)
 const supabase = createClient(
-  process.env.SUPABASE_URL, // ❌ removed VITE_
+  process.env.SUPABASE_URL,
   process.env.SUPABASE_SERVICE_ROLE_KEY
 );
 
@@ -98,3 +98,7 @@ app.post("/webhooks/clerk", async (req, res) => {
 app.listen(5000, () => {
   console.log("🚀 Server running on http://localhost:5000");
 });
+
+
+
+

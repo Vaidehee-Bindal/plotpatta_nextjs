@@ -1,6 +1,6 @@
 export default {
 	darkMode: ["class"],
-	content: ['./app/**/*.{js,jsx,ts,tsx}', './src/**/*.{html,js,jsx,ts,tsx}'],
+	content: ['./app/**/*.{js,jsx,ts,tsx}', './features/**/*.{js,jsx,ts,tsx}', './components/**/*.{js,jsx,ts,tsx}', './hooks/**/*.{js,jsx,ts,tsx}', './lib/**/*.{js,jsx,ts,tsx}', './services/**/*.{js,jsx,ts,tsx}', './data/**/*.{js,jsx,ts,tsx}', './styles/**/*.{js,jsx,ts,tsx,css}'],
 	theme: {
     	extend: {
     		container: {
@@ -101,3 +101,8 @@ animation: {
 	plugins: [],
   };
   
+
+
+
+
+

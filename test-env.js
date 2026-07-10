@@ -4,3 +4,5 @@ const result = dotenv.config();
 
 console.log(result);
 console.log(process.env.CLERK_SECRET_KEY);
+
+

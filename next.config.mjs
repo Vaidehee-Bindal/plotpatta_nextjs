@@ -1,16 +1,38 @@
-import path from "node:path";
-import { fileURLToPath } from "node:url";
-
-const dirname = path.dirname(fileURLToPath(import.meta.url));
-
 /** @type {import('next').NextConfig} */
-const nextConfig = {
-  reactStrictMode: true,
-  eslint: {
-    // The legacy Vite app has its own lint backlog; keep lint as a separate task.
-    ignoreDuringBuilds: true,
+const securityHeaders = [
+  { key: "X-DNS-Prefetch-Control", value: "on" },
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "X-Frame-Options", value: "SAMEORIGIN" },
+  {
+    key: "Permissions-Policy",
+    value: "camera=(), microphone=(), geolocation=(self), payment=(self)",
   },
+];
+
+const nextConfig = {
+  poweredByHeader: false,
+  async redirects() {
+    return [
+      { source: "/aboutus", destination: "/about", permanent: true },
+      { source: "/contact-us", destination: "/contact", permanent: true },
+      { source: "/properties", destination: "/property", permanent: true },
+      { source: "/sign-in", destination: "/auth/sign-in", permanent: true },
+      { source: "/sign-up", destination: "/auth/sign-up", permanent: true },
+    ];
+  },
+  async headers() {
+    return [
+      {
+        source: "/(.*)",
+        headers: securityHeaders,
+      },
+    ];
+  },
+  reactStrictMode: true,
+  eslint: { ignoreDuringBuilds: true },
   images: {
+    formats: ["image/avif", "image/webp"],
     remotePatterns: [
       { protocol: "https", hostname: "res.cloudinary.com" },
     ],
@@ -23,17 +45,6 @@ const nextConfig = {
       process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
     NEXT_PUBLIC_GOOGLE_API_KEY: process.env.NEXT_PUBLIC_GOOGLE_API_KEY,
     NEXT_PUBLIC_RAZORPAY_KEY: process.env.NEXT_PUBLIC_RAZORPAY_KEY,
-  },
-  webpack(config) {
-    config.resolve.alias["react-router-dom"] = path.resolve(
-      dirname,
-      "src/lib/router-compat.jsx"
-    );
-    config.resolve.alias["@clerk/clerk-react"] = path.resolve(
-      dirname,
-      "src/lib/clerk-preview.jsx"
-    );
-    return config;
   },
 };
 

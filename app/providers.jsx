@@ -1,6 +1,6 @@
 "use client";
 
-import { ClerkProvider } from "@clerk/clerk-react";
+import { ClerkProvider } from "@/lib/clerk";
 import { HelmetProvider } from "react-helmet-async";
 import { Toaster } from "react-hot-toast";
 import { useEffect } from "react";
@@ -27,3 +27,6 @@ export default function Providers({ children }) {
     </ClerkProvider>
   );
 }
+
+
+
