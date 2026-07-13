@@ -11,12 +11,13 @@ export function generateMetadata() {
   });
 }
 
-import ProtectedRoute from "@/components/ui/protected-route";
+import ProtectedRoute from "@/components/auth/protected-route";
 import HotDealPost from "@/features/property/post-hotdeal-page";
 
 export default function Page() {
   return <ProtectedRoute allowedRoles={["Seller"]}><HotDealPost /></ProtectedRoute>;
 }
+
 
 
 

@@ -11,7 +11,7 @@ import { Input } from "@/components/ui/input";
 import { ToWords } from "to-words";
 import { Textarea } from "@/components/ui/textarea";
 import useFetch from "@/hooks/use-fetch";
-import { useUser } from "@/lib/clerk";
+import { useUser } from "@/components/shared/clerk";
 import numWords from "num-words";
 import imageCompression from "browser-image-compression";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -32,7 +32,7 @@ import {
   amenityOptions,
   possesion_statusOptions
 } from "@/data/selectoptions";
-import AutocompleteInput from "@/components/AutocompleteInput";
+import AutocompleteInput from "@/components/shared/AutocompleteInput";
 import { loadGoogleMapsScript } from "@/data/loadGoogleMaps";
 
 
@@ -408,7 +408,7 @@ const handlePriceChange = (e) => {
   useEffect(() => {
     async function fetchLocalities() {
       try {
-        const response = await fetch("/localities.json");
+        const response = await fetch("/api/localities");
         const data = await response.json();
         setLocalities(data);
       } catch (error) {
@@ -1803,6 +1803,9 @@ const handleOtherAreaUnitChange = (e, index) => {
 
 
 export default AdminDashboard;
+
+
+
 
 
 

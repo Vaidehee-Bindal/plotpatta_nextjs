@@ -1,6 +1,6 @@
 "use client";
 
-import { Link } from "@/lib/navigation";
+import { Link } from "@/components/shared/navigation";
 import { MapPin, Briefcase, ArrowRight } from "lucide-react";
 
 const jobs = [
@@ -61,6 +61,7 @@ export default function Careers() {
     </>
   );
 }
+
 
 
 

@@ -1,9 +1,9 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { useParams } from "@/lib/navigation";
-import Navbar from "@/components/ui/Navbar";
-import Footer from "@/components/Footer";
+import { useParams } from "@/components/shared/navigation";
+import Navbar from "@/components/layout/Navbar";
+import Footer from "@/components/layout/Footer";
 import localitiesData from "@/data/localities.json";
 
 
@@ -3166,6 +3166,9 @@ export const LocalityPage = () => {
 };
 
 export default LocalityPage;
+
+
+
 
 
 

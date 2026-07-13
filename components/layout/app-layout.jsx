@@ -1,13 +1,13 @@
 "use client";
 
-import { useLocation } from "@/lib/navigation";
+import { useLocation } from "@/components/shared/navigation";
 import { useEffect } from "react";
 import ReactGA from "react-ga4";
 
-import Navbar from "@/components/ui/Navbar";
-import SyncGuestSaves from "@/components/SyncGuestSaves";
-import ScrollToTopOnFirstVisit from "@/components/ScrollToTopOnFirstVisit";
-import Footer from "@/components/Footer";
+import Navbar from "@/components/layout/Navbar";
+import SyncGuestSaves from "@/components/shared/SyncGuestSaves";
+import ScrollToTopOnFirstVisit from "@/components/shared/ScrollToTopOnFirstVisit";
+import Footer from "@/components/layout/Footer";
 
 const transparentHeaderRoutes = [
   "/",
@@ -48,3 +48,6 @@ const AppLayout = ({ children }) => {
 };
 
 export default AppLayout;
+
+
+

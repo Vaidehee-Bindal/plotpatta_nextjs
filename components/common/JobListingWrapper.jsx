@@ -1,6 +1,6 @@
 "use client";
 
-import { useParams, useLocation, useNavigate } from "@/lib/navigation";
+import { useParams, useLocation, useNavigate } from "@/components/shared/navigation";
 import { useEffect, useState } from "react";
 import Property_listingPage from "@/features/property/property-listing-page";
 import ErrorPage from "@/features/common/error-page";
@@ -64,7 +64,7 @@ const JobListingWrapper = () => {
   useEffect(() => {
     const fetchLocalities = async () => {
       try {
-        const res = await fetch("/localities.json");
+        const res = await fetch("/api/localities");
         const data = await res.json();
         setLocalities(data);
       } catch {
@@ -182,6 +182,8 @@ const JobListingWrapper = () => {
 };
 
 export default JobListingWrapper;
+
+
 
 
 

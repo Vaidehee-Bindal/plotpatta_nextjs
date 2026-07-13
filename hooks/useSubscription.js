@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-import { useAuth } from "@/lib/clerk";
+import { useAuth } from "@/components/shared/clerk";
 
 import { supabaseUrl } from "@/lib/supabase";
 
@@ -64,6 +64,7 @@ const useSubscription = () => {
 };
 
 export default useSubscription;
+
 
 
 

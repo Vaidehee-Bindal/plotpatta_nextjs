@@ -1,6 +1,6 @@
 import { createPageMetadata } from "@/lib/metadata";
 import { getStaticCityTypes } from "@/lib/route-params";
-import JobListingWrapper from "@/components/common/JobListingWrapper";
+import CityListingPage from "@/features/property/city-listing-page";
 
 export async function generateMetadata({ params }) {
   const { city, type } = await params;
@@ -17,5 +17,5 @@ export function generateStaticParams() {
 }
 
 export default function Page() {
-  return <JobListingWrapper />;
+  return <CityListingPage />;
 }

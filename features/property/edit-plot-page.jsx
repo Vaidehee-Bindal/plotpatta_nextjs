@@ -1,8 +1,8 @@
 "use client";
 
-import { useParams, useNavigate } from "@/lib/navigation";
+import { useParams, useNavigate } from "@/components/shared/navigation";
 import { useEffect, useRef, useState } from "react";
-import { useUser, useAuth } from "@/lib/clerk";
+import { useUser, useAuth } from "@/components/shared/clerk";
 import { useForm, Controller, useFieldArray } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import inrWords from 'inr-words';
@@ -34,7 +34,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import Select from "react-select";
-import AutocompleteInput from "@/components/AutocompleteInput";
+import AutocompleteInput from "@/components/shared/AutocompleteInput";
 import { Loader } from "@googlemaps/js-api-loader";
 
 
@@ -506,7 +506,7 @@ const handleSiteImageChange = async (e) => {
         useEffect(() => {
           async function fetchLocalities() {
             try {
-              const response = await fetch("/localities.json");
+              const response = await fetch("/api/localities");
               const data = await response.json();
               setLocalities(data);
             } catch (error) {
@@ -1660,6 +1660,9 @@ const removeNewDoc = (index) => {
 };
 
 export default EditJob;
+
+
+
 
 
 

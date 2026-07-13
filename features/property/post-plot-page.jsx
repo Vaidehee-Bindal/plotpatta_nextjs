@@ -12,7 +12,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { ToWords } from "to-words";
 import useFetch from "@/hooks/use-fetch";
-import { useUser } from "@/lib/clerk";
+import { useUser } from "@/components/shared/clerk";
 import numWords from "num-words";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -265,7 +265,7 @@ const PostJob = () => {
 useEffect(() => {
   async function fetchLocalities() {
     try {
-      const response = await fetch("/localities.json");
+      const response = await fetch("/api/localities");
       const data = await response.json();
       setLocalities(data);
     } catch (error) {
@@ -1726,6 +1726,8 @@ const handleImageChange = async (e) => {
 
 
 export default PostJob;
+
+
 
 
 

@@ -1,7 +1,7 @@
 "use client";
 
 import React from 'react';
-import { useNavigate } from '@/lib/navigation';
+import { useNavigate } from '@/components/shared/navigation';
 
 const BlogCard = ({ blog }) => {
   const navigate = useNavigate();
@@ -70,6 +70,7 @@ const BlogCard = ({ blog }) => {
 };
 
 export default BlogCard;
+
 
 
 

@@ -11,11 +11,12 @@ export function generateMetadata() {
   });
 }
 
-import SalesPage from "@/components/dashboard/SalesPage";
+import SalesPanelPage from "@/features/dashboard/sales-panel-page";
 
 export default function Page() {
-  return <SalesPage />;
+  return <SalesPanelPage />;
 }
+
 
 
 

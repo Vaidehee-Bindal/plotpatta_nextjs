@@ -1,9 +1,9 @@
 "use client";
 
 import { getSavedProperties, getProperties } from "@/services/property";
-import JobCard from "@/components/ui/job-card";
+import JobCard from "@/components/property/job-card";
 import useFetch from "@/hooks/use-fetch";
-import { useUser } from "@/lib/clerk";
+import { useUser } from "@/components/shared/clerk";
 import { useEffect, useState } from "react";
 import { BarLoader } from "react-spinners";
 
@@ -117,6 +117,8 @@ return (
 };
 
 export default SavedJobs;
+
+
 
 
 

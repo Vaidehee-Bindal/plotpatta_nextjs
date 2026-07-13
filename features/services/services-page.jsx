@@ -1,7 +1,7 @@
 "use client";
 
 import { Scale, Banknote, Home, Building2, Compass } from "lucide-react";
-import { Link } from "@/lib/navigation";
+import { Link } from "@/components/shared/navigation";
 
 export default function Services() {
   const services = [
@@ -87,6 +87,7 @@ export default function Services() {
     </>
   );
 }
+
 
 
 

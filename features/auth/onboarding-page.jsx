@@ -1,8 +1,8 @@
 "use client";
 
-import { useUser } from "@/lib/clerk";
+import { useUser } from "@/components/shared/clerk";
 import { Button } from "@/components/ui/button";
-import { useNavigate, useSearchParams, Link } from "@/lib/navigation";
+import { useNavigate, useSearchParams, Link } from "@/components/shared/navigation";
 import { useEffect } from "react";
 import { BarLoader } from "react-spinners";
 import { Briefcase, Hammer, Home, User } from "lucide-react"; // icons
@@ -98,6 +98,7 @@ const Onboarding = () => {
 };
 
 export default Onboarding;
+
 
 
 

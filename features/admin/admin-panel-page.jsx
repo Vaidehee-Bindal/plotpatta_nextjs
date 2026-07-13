@@ -36,7 +36,7 @@ import {
   Eye,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Link, useNavigate } from "@/lib/navigation";
+import { Link, useNavigate } from "@/components/shared/navigation";
 import useFetch from "@/hooks/use-fetch";
 
 
@@ -518,6 +518,7 @@ const AdminPanel = () => {
 };
 
 export default AdminPanel;
+
 
 
 

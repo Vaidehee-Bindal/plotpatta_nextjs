@@ -1,6 +1,6 @@
 "use client";
 
-import { useParams } from "@/lib/navigation";
+import { useParams } from "@/components/shared/navigation";
 import LandingPage from "@/features/home/landing-page";
 import ErrorPage from "@/features/common/error-page";
 
@@ -18,6 +18,7 @@ const LandingPageWrapper = () => {
 };
 
 export default LandingPageWrapper;
+
 
 
 

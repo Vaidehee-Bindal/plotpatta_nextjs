@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useCallback, useState, useRef } from "react";
-import { useNavigate } from "@/lib/navigation";
+import { useNavigate } from "@/components/shared/navigation";
 import {
   Card, CardContent, CardHeader, CardTitle, CardDescription,
 } from "@/components/ui/card";
@@ -10,7 +10,7 @@ import { MdVerified } from "react-icons/md";
 import { Heart, Share2, Ruler, MoveHorizontal, Compass, Sparkles } from "lucide-react";
 import useEmblaCarousel from "embla-carousel-react";
 import useSavedJobs from "@/hooks/useSavedJobs";
-import { ApplyJobDrawer } from "@/components/ui/apply-job";
+import { ApplyJobDrawer } from "@/components/property/apply-job";
 
 const slugify = (text) =>
   text?.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)+/g, "") || "property";
@@ -119,7 +119,7 @@ const priceDisplay = useMemo(() => {
       className="flex flex-col overflow-hidden  hover:shadow-md transition duration-300 mb-6 relative cursor-pointer rounded-md  md:h-[420px]"
       onClick={() =>
   navigate(
-    `/plot/${slugify(job.city)}/${slugify(job.plot_type)}/${slugify(job.locality)}/${slugify(job.title)}-${job.id}`
+    `/properties/${slugify(job.title)}-${job.id}`
   )
 }>
     
@@ -335,6 +335,9 @@ const priceDisplay = useMemo(() => {
 };
 
 export default BigChunkCard;
+
+
+
 
 
 

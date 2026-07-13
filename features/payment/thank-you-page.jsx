@@ -1,4 +1,4 @@
-import { Link } from "@/lib/navigation";
+import { Link } from "@/components/shared/navigation";
 import { CheckCircle } from "lucide-react";
 
 const ThankYou = () => {
@@ -45,6 +45,7 @@ const ThankYou = () => {
 };
 
 export default ThankYou;
+
 
 
 

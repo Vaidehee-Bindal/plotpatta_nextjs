@@ -23,11 +23,11 @@ import {
 
 import {
   useUser
-} from "@/lib/clerk";
+} from "@/components/shared/clerk";
 
 import {
   useNavigate
-} from "@/lib/navigation";
+} from "@/components/shared/navigation";
 
 import { supabase } from "@/lib/supabase";
 
@@ -2562,6 +2562,7 @@ return (
 
 
 }
+
 
 
 

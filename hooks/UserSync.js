@@ -1,6 +1,6 @@
 "use client";
 
-import { useUser } from "@/lib/clerk";
+import { useUser } from "@/components/shared/clerk";
 import { supabase } from "@/lib/supabase";
 
 export const useSyncUser = () => {
@@ -45,6 +45,7 @@ export const useSyncUser = () => {
   // ✅ IMPORTANT: return all
   return { syncUser, user, isLoaded };
 };
+
 
 
 

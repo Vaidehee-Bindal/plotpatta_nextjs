@@ -17,6 +17,11 @@ const nextConfig = {
       { source: "/aboutus", destination: "/about", permanent: true },
       { source: "/contact-us", destination: "/contact", permanent: true },
       { source: "/properties", destination: "/property", permanent: true },
+      {
+        source: "/plot/:city/:plotType/:locality/:slug",
+        destination: "/properties/:slug",
+        permanent: true,
+      },
       { source: "/sign-in", destination: "/auth/sign-in", permanent: true },
       { source: "/sign-up", destination: "/auth/sign-up", permanent: true },
     ];
@@ -49,3 +54,5 @@ const nextConfig = {
 };
 
 export default nextConfig;
+
+

@@ -1,4 +1,4 @@
-import { SignUp } from "@/lib/clerk";
+import { SignUp } from "@/components/shared/clerk";
 
 export default function SignUpPage() {
   return (
@@ -8,6 +8,7 @@ export default function SignUpPage() {
     </div>
   );
 }
+
 
 
 

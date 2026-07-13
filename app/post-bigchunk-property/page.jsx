@@ -11,12 +11,13 @@ export function generateMetadata() {
   });
 }
 
-import ProtectedRoute from "@/components/ui/protected-route";
+import ProtectedRoute from "@/components/auth/protected-route";
 import PostBigChunk from "@/features/property/post-bigchunk-property-page";
 
 export default function Page() {
   return <ProtectedRoute><PostBigChunk /></ProtectedRoute>;
 }
+
 
 
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useSession } from "@/lib/clerk";
+import { useSession } from "@/components/shared/clerk";
 import { useState } from "react";
 
 const useFetch = (cb, options = {}) => {
@@ -37,6 +37,7 @@ const useFetch = (cb, options = {}) => {
 };
 
 export default useFetch;
+
 
 
 

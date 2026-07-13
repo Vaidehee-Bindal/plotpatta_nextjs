@@ -11,12 +11,13 @@ export function generateMetadata() {
   });
 }
 
-import ProtectedRoute from "@/components/ui/protected-route";
+import ProtectedRoute from "@/components/auth/protected-route";
 import MyDashboard from "@/features/dashboard/my-dashboard-page";
 
 export default function Page() {
   return <ProtectedRoute><MyDashboard /></ProtectedRoute>;
 }
+
 
 
 

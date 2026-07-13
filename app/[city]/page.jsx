@@ -1,6 +1,6 @@
 import { createPageMetadata } from "@/lib/metadata";
 import { getStaticCities } from "@/lib/route-params";
-import LandingPageWrapper from "@/components/common/LandingPageWrapper";
+import CityPage from "@/features/home/city-page";
 
 export async function generateMetadata({ params }) {
   const { city } = await params;
@@ -17,5 +17,5 @@ export function generateStaticParams() {
 }
 
 export default function Page() {
-  return <LandingPageWrapper />;
+  return <CityPage />;
 }

@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useUser } from "@/lib/clerk";
+import { useUser } from "@/components/shared/clerk";
 import { BarLoader } from "react-spinners";
 import useFetch from "@/hooks/use-fetch";
-import JobCard from "@/components/ui/job-card";
+import JobCard from "@/components/property/job-card";
 import { Slider } from "@/components/ui/slider";
 import {  Fragment } from "react";
 import featuredProjects from "@/data/featuredProjects";
@@ -21,11 +21,11 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { getRangeProperties } from "@/services/property";
-import { useNavigate, useParams, useSearchParams } from "@/lib/navigation";
+import { useNavigate, useParams, useSearchParams } from "@/components/shared/navigation";
 import { useMemo } from "react"; // already imported probably
 import { X } from "lucide-react";
 import { Helmet } from "react-helmet-async";
-import PlotPattaLoader from "@/components/ui/PlotPattaLoader";
+import PlotPattaLoader from "@/components/shared/PlotPattaLoader";
 import { cityContent, localityContent, CityContent, LocalityContent } from "@/features/locality/locality-page";
 
 
@@ -922,7 +922,7 @@ useEffect(() => {
 useEffect(() => {
   async function fetchLocalities() {
     try {
-      const response = await fetch("/localities.json");
+      const response = await fetch("/api/localities");
       const data = await response.json();
 
       const filtered = data.filter(
@@ -1139,9 +1139,7 @@ const slugify = (text) =>
     .replace(/(^-|-$)/g, "");
 
 const getJobUrl = (job) => {
-  return `https://plotpatta.com/plot/${cityParam}/${typeParam}/${slugify(
-    job.locality
-  )}/${slugify(job.title)}-${job.id}`;
+  return `https://plotpatta.com/properties/${slugify(job.title)}-${job.id}`;
 };
 
 const localityProjects =
@@ -2183,6 +2181,10 @@ export default Property_listingPage;
 
 
  
+
+
+
+
 
 
 

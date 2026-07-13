@@ -1,8 +1,8 @@
 "use client";
 
-import Navbar from "@/components/ui/Navbar";
+import Navbar from "@/components/layout/Navbar";
 import agents from "@/data/TopBrokers";
-import { useParams } from "@/lib/navigation";
+import { useParams } from "@/components/shared/navigation";
 import { useState, useEffect } from "react";
 import {
   FaUsers,
@@ -13,11 +13,11 @@ import {
   FaTimes,
   FaIdBadge,
 } from "react-icons/fa";
-import { useAuth } from "@/lib/clerk";
+import { useAuth } from "@/components/shared/clerk";
 import { BarLoader } from "react-spinners";
 import useFetch from "@/hooks/use-fetch";
 import { getAgentProperties } from "@/services/property";
-import JobCard from "@/components/ui/job-card";
+import JobCard from "@/components/property/job-card";
 
 const AgentProfilePage = () => {
   const { id } = useParams();
@@ -286,6 +286,8 @@ useEffect(() => {
 };
 
 export default AgentProfilePage;
+
+
 
 
 

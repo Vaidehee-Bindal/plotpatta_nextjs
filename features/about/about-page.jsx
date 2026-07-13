@@ -1,6 +1,6 @@
 "use client";
 
-import { Link } from "@/lib/navigation";
+import { Link } from "@/components/shared/navigation";
 
 const AboutUs = () => {
   return (
@@ -534,6 +534,7 @@ const AboutUs = () => {
 };
 
 export default AboutUs;
+
 
 
 

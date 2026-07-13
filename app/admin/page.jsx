@@ -11,12 +11,13 @@ export function generateMetadata() {
   });
 }
 
-import { AdminRoute } from "@/components/AdminRoute";
+import { AdminRoute } from "@/components/auth/AdminRoute";
 import AdminPanel from "@/features/admin/admin-panel-page";
 
 export default function Page() {
   return <AdminRoute><AdminPanel /></AdminRoute>;
 }
+
 
 
 

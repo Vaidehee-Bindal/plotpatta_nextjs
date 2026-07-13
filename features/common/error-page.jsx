@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from '@/lib/navigation';
+import { Link } from '@/components/shared/navigation';
 
 const ErrorPage = () => {
   return (
@@ -20,6 +20,7 @@ const ErrorPage = () => {
 };
 
 export default ErrorPage;
+
 
 
 

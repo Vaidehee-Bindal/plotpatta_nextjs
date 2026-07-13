@@ -10,7 +10,7 @@ import { X } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import useFetch from "@/hooks/use-fetch";
-import { useUser } from "@/lib/clerk";
+import { useUser } from "@/components/shared/clerk";
 import { ToWords } from "to-words";
 import numWords from "num-words";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -38,7 +38,7 @@ import {
 
 
 } from "@/data/selectoptions";
-import AutocompleteInput from "@/components/AutocompleteInput";
+import AutocompleteInput from "@/components/shared/AutocompleteInput";
 import { loadGoogleMapsScript } from "@/data/loadGoogleMaps";
 
 
@@ -348,7 +348,7 @@ const removeFile = (index) => {
       useEffect(() => {
         async function fetchLocalities() {
           try {
-            const response = await fetch("/localities.json");
+            const response = await fetch("/api/localities");
             const data = await response.json();
             setLocalities(data);
           } catch (error) {
@@ -1593,6 +1593,9 @@ const handleImageChange = async (e) => {
 
 
 export default PostJob;
+
+
+
 
 
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useParams } from "@/lib/navigation";
+import { useParams } from "@/components/shared/navigation";
 import {
   MapPin,
   Briefcase,
@@ -232,6 +232,7 @@ const JobDetails = () => {
 }
 
 export default JobDetails;
+
 
 
 

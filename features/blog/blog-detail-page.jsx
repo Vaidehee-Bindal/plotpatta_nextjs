@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useMemo, useEffect } from "react";
-import { useParams } from "@/lib/navigation";
+import { useParams } from "@/components/shared/navigation";
 import blogs from "@/features/blog/data/blog.json";
 import {
   FaWhatsapp,
@@ -401,6 +401,7 @@ const handleCopy = () => {
 };
 
 export default BlogDetail;
+
 
 
 

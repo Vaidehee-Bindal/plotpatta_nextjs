@@ -2,7 +2,7 @@
 
 // hooks/useSavedJobs.js
 import { useEffect, useState } from "react";
-import { useUser } from "@/lib/clerk";
+import { useUser } from "@/components/shared/clerk";
 import useFetch from "@/hooks/use-fetch";
 import { saveProperty } from "@/services/property";
 
@@ -58,6 +58,7 @@ const toggleSave = async () => {
 };
 
 export default useSavedJobs;
+
 
 
 

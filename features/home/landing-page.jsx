@@ -1,6 +1,6 @@
 "use client";
 
-import { useLocation, useNavigate, useParams } from "@/lib/navigation";
+import { useLocation, useNavigate, useParams } from "@/components/shared/navigation";
 import React, {
   useState,
   useEffect,
@@ -26,35 +26,35 @@ import { searchProperties } from "@/services/property";
 import { Building2, Loader2Icon, Map} from "lucide-react";
 import { jaipurLocalities } from "@/data/jaipurLocalities";
 
-import City_TopSection from "@/components/Citytop_section";
-import Featured_ProjectSection from "@/components/Featuredprojects_section";
+import City_TopSection from "@/components/home/Citytop_section";
+import Featured_ProjectSection from "@/components/home/Featuredprojects_section";
 
 const SellerHotDealsHero = dynamic(() =>
-  import("@/components/ui/SellerHotDealsHero")
+  import("@/components/hotdeals/SellerHotDealsHero")
 );
 
 const TopAgents_Section = dynamic(() =>
-  import("@/components/TopAgents_Section")
+  import("@/components/agents/TopAgents_Section")
 );
 
 const NewLaunchProject = dynamic(() =>
-  import("@/components/NewLaunch_Section")
+  import("@/components/home/NewLaunch_Section")
 );
 
 const ExploreLocalities = dynamic(() =>
-  import("@/components/Localities")
+  import("@/components/home/Localities")
 );
 
 const ExploreLocalitiesCarousel = dynamic(() =>
-  import("@/components/ExploreLocalities")
+  import("@/components/home/ExploreLocalities")
 );
 
 const Preffered_Agents = dynamic(() =>
-  import("@/components/Preffered_Agents")
+  import("@/components/agents/Preffered_Agents")
 );
 
 const PlotCategories = dynamic(() =>
-  import("@/components/PlotCategoriesSection")
+  import("@/components/home/PlotCategoriesSection")
 );
 
 const BigChunksSection = dynamic(() =>
@@ -66,15 +66,15 @@ const BigPlotsHero = dynamic(() =>
 );
 
 const Testimonials = dynamic(() =>
-  import("@/components/Testimonials")
+  import("@/components/home/Testimonials")
 );
 
 const FAQ = dynamic(() =>
-  import("@/components/FAQ")
+  import("@/components/home/FAQ")
 );
 
 const WhyChoosePlotPatta = dynamic(() =>
-  import("@/components/WhyChoosePlotPatta")
+  import("@/components/home/WhyChoosePlotPatta")
 );
 
 const SectionLoader = () => (
@@ -146,7 +146,7 @@ const createSlug = (text) =>
   useEffect(() => {
     async function fetchLocalities() {
       try {
-        const res = await fetch("/localities.json");
+        const res = await fetch("/api/localities");
         const data = await res.json();
         const filtered = data.filter(
           (loc) =>
@@ -352,7 +352,7 @@ const handleSelect = (item) => {
     const title = createSlug(item.title);
 
     navigate(
-      `/plot/${city}/${type}/${locality}/${title}-${item.id}`
+      `/properties/${title}-${item.id}`
     );
   } else {
     setSelectedLocality(item);
@@ -1104,6 +1104,11 @@ items-center
 };
 
 export default Landing;
+
+
+
+
+
 
 
 

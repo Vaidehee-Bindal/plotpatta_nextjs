@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useMemo } from "react";
-import { useParams } from "@/lib/navigation";
-import { useUser } from "@/lib/clerk";
+import { useParams } from "@/components/shared/navigation";
+import { useUser } from "@/components/shared/clerk";
 import { BarLoader } from "react-spinners";
 import ReactMarkdown from "react-markdown";
 import { Button } from "@/components/ui/button"; // if you’re using shadcn/ui
@@ -30,7 +30,7 @@ import {
 import useFetch from "@/hooks/use-fetch";
 import { getSingleProperty } from "@/services/property";
 import { FaCompass} from "react-icons/fa6";
-import { ApplyJobDrawer } from "@/components/ui/apply-job";
+import { ApplyJobDrawer } from "@/components/property/apply-job";
 import { useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import { useCallback } from "react";
@@ -70,7 +70,7 @@ import {
   FaDoorOpen,
   FaUsers,
 } from "react-icons/fa";
-import PropertyMap from "@/components/PropertyMap";
+import PropertyMap from "@/components/property/PropertyMap";
 
 const iconMap = {
   Hospital: <MdLocalHospital className="text-red-500 w-5 h-5" />,
@@ -2251,6 +2251,9 @@ const PropertyIcon = ({ icon, label, value }) => (
 );
 
 export default JobPage;
+
+
+
 
 
 

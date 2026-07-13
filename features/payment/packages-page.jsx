@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { CheckCircle } from "lucide-react";
-import { useUser } from "@/lib/clerk";
+import { useUser } from "@/components/shared/clerk";
 import confetti from "canvas-confetti";
 import {
 
@@ -5539,6 +5539,7 @@ const preferredAgentPlan =   {
 };
 
 export default PackagesPage;
+
 
 
 

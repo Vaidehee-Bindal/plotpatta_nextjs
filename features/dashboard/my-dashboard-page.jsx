@@ -1,19 +1,19 @@
 "use client";
 
-import { useUser, UserProfile, SignOutButton, SignedIn } from "@/lib/clerk";
+import { useUser, UserProfile, SignOutButton, SignedIn } from "@/components/shared/clerk";
 import { useEffect, useState, useMemo } from "react";
 import { BarLoader } from "react-spinners";
-import CreatedJobs from "@/components/ui/created-jobs";
-import ApplicationCard from "@/components/ui/application-card";
+import CreatedJobs from "@/components/dashboard/created-jobs";
+import ApplicationCard from "@/components/dashboard/application-card";
 import { getMyJobs } from "@/services/property";
 import useFetch from "@/hooks/use-fetch";
  import { MapPin, Calendar, Filter } from "lucide-react";
 import {
   useNavigate
-} from "@/lib/navigation";
+} from "@/components/shared/navigation";
  import {
   useSearchParams,
-} from "@/lib/navigation";
+} from "@/components/shared/navigation";
  import useSubscription from "@/hooks/useSubscription";
  import localitiesData from "@/data/localities.json"; // adjust path if needed
  import {
@@ -1577,6 +1577,8 @@ const renderSubscriptionTab = () => {
 };
 
 export default MyDashboard;
+
+
 
 
 

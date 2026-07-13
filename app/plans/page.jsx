@@ -8,11 +8,12 @@ export function generateMetadata() {
   });
 }
 
-import PlansSelection from "@/components/PlansSelection";
+import PlansPage from "@/features/payment/plans-page";
 
 export default function Page() {
-  return <PlansSelection />;
+  return <PlansPage />;
 }
+
 
 
 

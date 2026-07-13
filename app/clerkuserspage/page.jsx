@@ -11,12 +11,13 @@ export function generateMetadata() {
   });
 }
 
-import { AdminRoute } from "@/components/AdminRoute";
+import { AdminRoute } from "@/components/auth/AdminRoute";
 import ClerkUsersPage from "@/features/admin/clerk-users-page";
 
 export default function Page() {
   return <AdminRoute><ClerkUsersPage /></AdminRoute>;
 }
+
 
 
 

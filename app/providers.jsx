@@ -1,12 +1,12 @@
 "use client";
 
-import { ClerkProvider } from "@/lib/clerk";
+import { ClerkProvider } from "@/components/shared/clerk";
 import { HelmetProvider } from "react-helmet-async";
 import { Toaster } from "react-hot-toast";
 import { useEffect } from "react";
 import ReactGA from "react-ga4";
 
-import WhatsAppButton from "@/components/ui/WhatsAppButton";
+import WhatsAppButton from "@/components/shared/WhatsAppButton";
 
 export default function Providers({ children }) {
   useEffect(() => {
@@ -27,6 +27,8 @@ export default function Providers({ children }) {
     </ClerkProvider>
   );
 }
+
+
 
 
 

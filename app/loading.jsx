@@ -1,7 +1,8 @@
-import PlotPattaLoader from "@/components/ui/PlotPattaLoader";
+import PlotPattaLoader from "@/components/shared/PlotPattaLoader";
 
 export default function Loading() {
   return <PlotPattaLoader />;
 }
+
 
 

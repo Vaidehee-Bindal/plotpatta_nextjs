@@ -1,5 +1,5 @@
 import React from "react";
-import { Link } from "@/lib/navigation";
+import { Link } from "@/components/shared/navigation";
 import { MdArticle } from "react-icons/md";
 
 const BlogHero = () => {
@@ -87,5 +87,6 @@ const BlogHero = () => {
 };
 
 export default BlogHero;
+
 
 

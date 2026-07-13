@@ -1,8 +1,8 @@
 "use client";
 
 import React, { useEffect, useMemo, useState } from "react";
-import { useAuth, useUser } from "@/lib/clerk";
-import { Navigate } from "@/lib/navigation";
+import { useAuth, useUser } from "@/components/shared/clerk";
+import { Navigate } from "@/components/shared/navigation";
 import {
   FaCopy,
   FaPhoneAlt,
@@ -1982,6 +1982,7 @@ return (
 };
 
 export default AdminPanelPayment;
+
 
 
 

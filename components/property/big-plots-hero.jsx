@@ -1,5 +1,5 @@
 import { FaWhatsapp } from "react-icons/fa";
-import { Link } from "@/lib/navigation";
+import { Link } from "@/components/shared/navigation";
 import { MdLandscape } from "react-icons/md";
 
 const BigPlotsHero = () => {
@@ -86,6 +86,7 @@ const BigPlotsHero = () => {
 };
 
 export default BigPlotsHero;
+
 
 
 

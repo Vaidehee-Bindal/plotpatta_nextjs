@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { useLocation } from "@/lib/navigation";
+import { useLocation } from "@/components/shared/navigation";
 import ReactGA from "react-ga4";
 
 export default function Analytics() {
@@ -14,5 +14,6 @@ export default function Analytics() {
 
   return null;
 }
+
 
 
