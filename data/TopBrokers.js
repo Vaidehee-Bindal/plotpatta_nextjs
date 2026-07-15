@@ -1,4 +1,39 @@
 const agents = [
+  {
+    id: "user_3GCsbEGDim7ZM7idjgtBIlB0Sad",
+    name: "Dinesh Khandal", 
+    company: "House of Hetika",
+    contact: {
+      phone: "8764111121",
+      email: "hellosamyakcity@gmail.com",
+      website: "",
+    },
+    images: {
+      agentPhoto:
+        "https://res.cloudinary.com/dz6qkksvj/image/upload/f_auto,q_auto:eco,w_100,h_100,c_fill,dpr_auto/v1783667639/WhatsApp_Image_2026-07-09_at_4.48.10_PM_jlyooh.webp",
+      verifiedLogo:
+        "https://res.cloudinary.com/dz6qkksvj/image/upload/f_auto,q_auto:eco,w_100,h_100,c_fill,dpr_auto/v1784018138/WhatsApp_Image_2026-07-10_at_1.16.39_PM_lysrgk.jpg",
+    },
+    reraNo: "RAJ/A/2025/3255",
+    workingLocation: {
+      area: "",
+      city: "Kishangarh",
+      state: "Rajasthan",
+    },
+    officeAddress:
+      "Jaipur",
+    workingSince: 2021,
+    inventorySold: {
+      gaj: 15000,
+      sqft: 15000,
+    },
+    teamSize: 10,
+    description:
+      "Dinesh Khandal is a highly accomplished Real Estate Consultant with over 5 years of dedicated experience in the property market. Specializing in the strategic hubs of Ajmer and Kishangarh, he has built a stellar reputation for guiding clients through seamless property transactions, whether they are buying, selling, or investing. With a deep, hyper-local understanding of the shifting market trends in the Ajmer-Kishangarh region, Dinesh Ji provides data-driven insights that ensure his clients make high-yield investment decisions. His comprehensive portfolio spans residential plots, commercial spaces, and premium agricultural lands. Known for his transparent dealings, absolute integrity, and a client-first approach, Dinesh Ji simplifies the complex real estate landscape, turning property aspirations into secure, rewarding realities.",
+    verified: true,
+    preferred: true,
+    priority: 4,
+  },
      {
     id: "user_3CQgnxyO4mw7X6qkBGAU2rftNWT",
     name: "Mehta Real Estate", 
@@ -362,5 +397,4 @@ export const AGENT_MAP = Object.fromEntries(
 );
 
 export default agents;
-
 

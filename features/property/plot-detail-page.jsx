@@ -442,7 +442,7 @@ const formatPrice = (price) => {
   
         {/* IMAGE CAROUSEL */}
     <div
-  className="relative w-full overflow-hidden rounded-b-lg mt-16"
+  className="relative w-full overflow-hidden rounded-b-lg"
   ref={emblaRef}
 >
   <div className="flex w-full">
@@ -966,7 +966,7 @@ const formatPrice = (price) => {
         </div>
       </div>
 
-      <div className="hidden md:block mt-14 mb-4 pt-2 lg:pb-2 w-full gap-10 pr-18">
+      <div className="hidden md:block mb-4 pt-0 lg:pb-2 w-full gap-10 pr-18">
         <div className="flex flex-col md:flex-row px-2 gap-4">
           {/* Left Section: Carousel */}
           <div className="md:w-1/2 h-full p-4">
@@ -2251,11 +2251,4 @@ const PropertyIcon = ({ icon, label, value }) => (
 );
 
 export default JobPage;
-
-
-
-
-
-
-
 

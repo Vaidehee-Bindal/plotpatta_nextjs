@@ -89,7 +89,7 @@ useEffect(() => {
   }, [filteredProjects]);
 
   return (
-    <section className="container mx-auto px-3 lg:px-20 md:px-28 relative sm:pt-4 md:pt-6">
+    <section className="container mx-auto px-3 lg:px-20 md:px-28 relative pt-0">
 
       {/* Heading */}
       <div className="flex justify-between items-center px-2 mb-4">
@@ -195,8 +195,4 @@ useEffect(() => {
 };
 
 export default City_TopSection;
-
-
-
-
 

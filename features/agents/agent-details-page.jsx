@@ -1,6 +1,5 @@
 "use client";
 
-import Navbar from "@/components/layout/Navbar";
 import agents from "@/data/TopBrokers";
 import { useParams } from "@/components/shared/navigation";
 import { useState, useEffect } from "react";
@@ -50,7 +49,6 @@ useEffect(() => {
   if (!agent) {
     return (
       <>
-        <Navbar />
         <div className="mt-32 text-center text-xl font-semibold">
           Agent not found
         </div>
@@ -59,13 +57,14 @@ useEffect(() => {
   }
 
   const reraId = agent?.reraNo || "N/A";
+  const agentLocation = [agent.workingLocation?.area, agent.workingLocation?.city]
+    .filter(Boolean)
+    .join(", ");
 
   return (
     <>
-      <Navbar />
-
       {/* ================= PROFILE CARD ================= */}
-      <div className="mt-[4.1rem] flex items-center justify-center py-10 
+      <div className="flex items-center justify-center py-6 
         bg-gradient-to-r from-pink-50 via-gray-50 to-gray-50 p-6">
 
         <div className="bg-white rounded-xl shadow-md flex w-full max-w-5xl overflow-hidden">
@@ -148,7 +147,7 @@ useEffect(() => {
             <div className="mt-4">
               <p className="font-semibold">Operates in</p>
               <p className="text-gray-600 text-sm">
-                {agent.workingLocation.area}, {agent.workingLocation.city}
+                {agentLocation || "N/A"}
               </p>
             </div>
           </div>
@@ -286,9 +285,4 @@ useEffect(() => {
 };
 
 export default AgentProfilePage;
-
-
-
-
-
 

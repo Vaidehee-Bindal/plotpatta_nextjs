@@ -145,19 +145,18 @@ export async function getAgentProperties(
 export async function getAgentPropertyCount(token, _options, { user_id }) {
   const supabase = await supabaseClient(token);
 
-  const { data, error } = await supabase
-    .from("users")
-    .select("listings_used")
-    .eq("clerk_id", user_id)
-    .single();
-
+  const { count, error } = await supabase
+    .from("properties")
+    .select("id", { count: "exact", head: true })
+    .eq("isOpen", true)
+    .eq("user_id", user_id);
 
   if (error) {
-    console.error(error);
+    console.error("Error fetching agent property count:", error);
     return 0;
   }
 
-  return data?.listings_used || 0;
+  return count || 0;
 }
 
 export async function getRangeProperties(
@@ -1092,6 +1091,4 @@ export async function getSingle(token, { job_id }) {
 
   return data;
 }
-
-
 

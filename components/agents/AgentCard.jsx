@@ -63,6 +63,10 @@ const displayedAreas =
     ? `${areas[0]} +${areas.length - 1} more`
     : areas[0] || "";
 
+const locationText = [displayedAreas, agent?.workingLocation?.city]
+  .filter(Boolean)
+  .join(", ");
+
  const formatArea = (value = 0) => {
   if (value >= 10000000) return `${Math.round(value / 10000000)} Cr`;
   if (value >= 100000) return `${Math.round(value / 100000)} Lakh`;
@@ -287,8 +291,7 @@ const displayedAreas =
                 <p className="text-sm font-semibold">Operates in</p>
 
     <p className="text-xs md:text-sm text-gray-600 truncate">
-  {displayedAreas}
-  {agent?.workingLocation?.city && `, ${agent.workingLocation.city}`}
+  {locationText || "N/A"}
 </p>
               </div>
             </div>
@@ -347,9 +350,4 @@ const displayedAreas =
 };
 
 export default AgentCard;
-
-
-
-
-
 
