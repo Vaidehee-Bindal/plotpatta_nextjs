@@ -631,6 +631,48 @@ Udaipur: {
       )
     }
   }
+},
+Kishangarh: {
+  residential: {
+    title: "Plots in Kishangarh - Buy Verified Land with PlotPatta",
+    intro: "PlotPatta lists verified residential plots across Kishangarh, including Madanganj, Gandhi Nagar, Mahesh Nagar, Tilak Nagar, RIICO Industrial Area, Sawantsar, and nearby growing localities.",
+    sections: [
+      {
+        heading: "Residential Plots in Kishangarh",
+        content: "Kishangarh is a fast-growing real estate market with strong connectivity to Ajmer and Jaipur, marble industry activity, and steady demand for plotted development. Browse residential plots for home construction, family investment, and long-term land appreciation."
+      }
+    ]
+  },
+  commercial: {
+    title: "Commercial Plots in Kishangarh - Buy Verified Land with PlotPatta",
+    intro: "Explore verified commercial land and plots in Kishangarh for shops, offices, showrooms, warehouses, and investment-ready business locations.",
+    sections: [
+      {
+        heading: "Commercial Plots in Kishangarh",
+        content: "Kishangarh's marble trade, highway access, and growing residential zones support demand for commercial land across established and emerging localities."
+      }
+    ]
+  },
+  industrial: {
+    title: "Industrial Plots in Kishangarh - Buy Verified Land with PlotPatta",
+    intro: "Explore industrial plots and land parcels in Kishangarh for manufacturing, warehousing, marble-related businesses, logistics, and long-term investment.",
+    sections: [
+      {
+        heading: "Industrial Plots in Kishangarh",
+        content: "With RIICO Industrial Area and strong regional connectivity, Kishangarh is well suited for industrial and warehouse land buyers."
+      }
+    ]
+  },
+  farmhouse: {
+    title: "Farmhouse Plots in Kishangarh - Buy Verified Land with PlotPatta",
+    intro: "Explore farmhouse plots and open land around Kishangarh for weekend homes, private retreats, farm stays, and lifestyle investment.",
+    sections: [
+      {
+        heading: "Farmhouse Land in Kishangarh",
+        content: "Kishangarh offers farmhouse plot opportunities near peaceful developing pockets with access to city conveniences and regional road connectivity."
+      }
+    ]
+  }
 }
 };
 
@@ -2609,12 +2651,14 @@ const CityContent = ({ city, type }) => {
     "Residential": "residential",
     "Commercial": "commercial",
     "Industrial": "industrial",
+    "Farmhouse": "farmhouse",
     "residential": "residential",
     "commercial": "commercial",
     "industrial": "industrial",
     "residential-plots": "residential",
     "commercial-plots": "commercial",
-    "industrial-plots": "industrial"
+    "industrial-plots": "industrial",
+    "farmhouse-plots": "farmhouse"
   };
   
   const effectiveType = typeMap[type] || "residential";

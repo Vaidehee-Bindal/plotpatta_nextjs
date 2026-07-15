@@ -3,7 +3,7 @@ import { Link } from "@/components/shared/navigation";
 
 const SellerHotDealsHero = () => {
   return (
-    <section className="container mx-auto mt-8 px-4 lg:px-[5.4rem] sm:mt-24 mb-24">
+    <section className="container mx-auto mt-6 px-4 lg:px-[5.4rem] sm:mt-10 mb-10">
       <div
       className="mx-autu rounded-xl overflow-hidden
 bg-gradient-to-r from-[#b91c1c] via-[#ef4444] to-[#ef4444]

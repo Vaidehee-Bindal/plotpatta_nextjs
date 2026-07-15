@@ -4,7 +4,7 @@ import { useParams } from "@/components/shared/navigation";
 import LandingPage from "@/features/home/landing-page";
 import ErrorPage from "@/features/common/error-page";
 
-const validCities = ["jaipur", "kota","ajmer","jodhpur","udaipur"];
+const validCities = ["jaipur", "kota", "ajmer", "jodhpur", "udaipur", "kishangarh"];
 
 const LandingPageWrapper = () => {
   const { city } = useParams();

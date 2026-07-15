@@ -47,7 +47,7 @@ useEffect(() => {
 
 
   return (
-    <div className="mt-6 mb-10 mx-auto pt-6">
+    <div className="mt-4 mb-8 mx-auto pt-2">
       <div className="container mx-auto px-3 lg:px-20 md:px-20">
         <div className="flex justify-between items-center px-2">
       <div className="mb-2 sm:mb-2 flex flex-col items-start text-start w-full">

@@ -88,7 +88,7 @@ const getIcon = (label) => {
 };
 
   const [isScrolled, setIsScrolled] = useState(false);
-  const transparentPages = ["/", "/jaipur","/ajmer","/udaipur","/alwar","/jodhpur","/kota"]; // add routes where you want this effect
+  const transparentPages = ["/", "/jaipur","/ajmer","/udaipur","/alwar","/jodhpur","/kota","/kishangarh"]; // add routes where you want this effect
   const isTransparentPage = transparentPages.includes(location.pathname);
 
 useEffect(() => {

@@ -40,7 +40,7 @@ const PlotCategories = ({ selectedCity }) => {
   const navigate = useNavigate();
 
   return (
-    <section className="mt-10 mb-10 px-2 sm:mt-12 py-2 rounded-2xl">
+    <section className="mt-6 mb-8 px-2 sm:mt-8 py-2 rounded-2xl">
       <div className="container mx-auto px-3 lg:px-20">
         
         {/* Heading */}

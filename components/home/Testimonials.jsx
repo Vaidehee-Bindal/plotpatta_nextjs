@@ -74,7 +74,7 @@ const Testimonials = ({ selectedCity = "All" }) => {
         );
 
   return (
-    <section className="mt-10 mb-14 px-2 sm:mt-10 bg-gradient-to-b from-gray-50 to-white pt-6 pb-10 rounded-2xl">
+    <section className="mt-6 mb-8 px-2 sm:mt-6 bg-gradient-to-b from-gray-50 to-white pt-4 pb-8 rounded-2xl">
       <div className="container mx-auto px-3 lg:px-20">
         
         {/* Heading */}

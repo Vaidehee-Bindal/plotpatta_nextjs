@@ -65,6 +65,7 @@ const Header = () => {
                 <SelectContent>
                   <SelectItem value="Kota">Kota</SelectItem>
                   <SelectItem value="Jaipur">Jaipur</SelectItem>
+                  <SelectItem value="Kishangarh">Kishangarh</SelectItem>
                   <SelectItem value="All">All</SelectItem>
                 </SelectContent>
               </Select>
@@ -81,6 +82,7 @@ const Header = () => {
                   <SelectItem value="Residential">Residential</SelectItem>
                   <SelectItem value="Commercial">Commercial</SelectItem>
                   <SelectItem value="Industrial">Industrial</SelectItem>
+                  <SelectItem value="Farmhouse">Farmhouse</SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -107,6 +109,7 @@ const Header = () => {
                 <SelectContent>
                   <SelectItem value="Kota">Kota</SelectItem>
                   <SelectItem value="Jaipur">Jaipur</SelectItem>
+                  <SelectItem value="Kishangarh">Kishangarh</SelectItem>
                   <SelectItem value="All">All</SelectItem>
                 </SelectContent>
               </Select>
@@ -123,6 +126,7 @@ const Header = () => {
                   <SelectItem value="Residential">Residential</SelectItem>
                   <SelectItem value="Commercial">Commercial</SelectItem>
                   <SelectItem value="Industrial">Industrial</SelectItem>
+                  <SelectItem value="Farmhouse">Farmhouse</SelectItem>
                 </SelectContent>
               </Select>
             </div>

@@ -6,13 +6,14 @@ import Property_listingPage from "@/features/property/property-listing-page";
 import ErrorPage from "@/features/common/error-page";
 
 // ✅ Valid configs
-const validCities = ["jaipur", "kota", "ajmer", "jodhpur", "udaipur"];
+const validCities = ["jaipur", "kota", "ajmer", "jodhpur", "udaipur", "kishangarh"];
 
 // ✅ STRICT TYPES
 const validTypes = [
   "residential-plots",
   "commercial-plots",
   "industrial-plots",
+  "farmhouse-plots",
 ];
 
 

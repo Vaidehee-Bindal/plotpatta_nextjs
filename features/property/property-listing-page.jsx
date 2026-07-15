@@ -66,7 +66,17 @@ locality
 ? `Discover industrial plots in ${locality}, ${city} on PlotPatta.com. Browse verified listings for manufacturing, warehousing, and investment.`
 : `Discover industrial plots in ${city} on PlotPatta.com. Browse verified listings for manufacturing, warehousing, and investment.`,
 },
+farmhouse: {
+title: (city, locality) =>
+locality
+? `Farmhouse Plots in ${locality}, ${city} | Farmhouse Land for Sale`
+: `Farmhouse Plots for Sale in ${city} | Explore Farmhouse Land`,
 
+description: (city, locality) =>
+locality
+? `Explore farmhouse plots in ${locality}, ${city} on PlotPatta.com. Browse verified land listings for weekend homes, farm stays, and investment.`
+: `Explore farmhouse plots in ${city} on PlotPatta.com. Browse verified land listings for weekend homes, farm stays, and investment.`,
+},
 };
 
 const listingContent = {
@@ -1035,7 +1045,7 @@ const cityList = useMemo(
   () => Object.keys(cityContent),
   []
 );
-const typeList = useMemo(() => ["Residential", "Commercial", "Industrial"], []);
+const typeList = useMemo(() => ["Residential", "Commercial", "Industrial", "Farmhouse"], []);
 const postedByOptions = useMemo(() => ["Owner", "Agent", "Builder", "All"], []);
 const authorityBodies = useMemo(() => ["JDA", "KDA", "Nagar Nigam", "All"], []);
 
@@ -1347,8 +1357,7 @@ return (
 
 </Helmet>
 {/* ================= HORIZONTAL FILTER BAR ================= */}
-<div className="hidden sm:block sticky top-16 z-40 bg-white border-b shadow-sm">
-  <div className="sticky px-8 py-4 top-16 z-40 backdrop-blur-md bg-gradient-to-b from-white/95 to-gray-50/95 border-b border-gray-200 shadow-sm">
+<div className="hidden sm:block sticky top-16 z-40 px-8 py-2 bg-gradient-to-b from-white/95 to-gray-50/95 border-b border-gray-200 shadow-sm backdrop-blur-md">
 
     {/* ================= PRIMARY FILTER ROW ================= */}
     <div className="flex flex-wrap gap-4 items-end">
@@ -1580,9 +1589,8 @@ return (
   </div>
 )}
 
-  </div>
 </div>
- <div className="mt-20 container min-h-screen overflow-visible">
+ <div className="mt-8 container min-h-screen overflow-visible">
 
   <div className="lg:hidden mb-4 px-2 space-y-3 mt-8">
 

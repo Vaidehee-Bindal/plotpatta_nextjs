@@ -148,7 +148,7 @@ const Preffered_Agents = ({ selectedCity = "All" }) => {
   if (!filteredBrokers.length) return null;
 
   return (
-    <section className="mt-10 mb-14 px-2 sm:mt-20">
+    <section className="mt-6 mb-8 px-2 sm:mt-8">
       <div className="container mx-auto px-3 lg:px-20">
         {/* Heading */}
         <div className="px-2">

@@ -10,15 +10,16 @@ export const cityOptions = [
   { value: "Jodhpur", label: "Jodhpur" },
   { value: "Ajmer", label: "Ajmer" },
   { value: "Udaipur", label: "Udaipur" },
-  { value: "Alwar", label: "Alwar" }
+  { value: "Alwar", label: "Alwar" },
+  { value: "Kishangarh", label: "Kishangarh" }
 ];
 
 export const plotTypeOptions = [
   { value: "Residential", label: "Residential" },
   { value: "Commercial", label: "Commercial" },
   { value: "Industrial", label: "Industrial" },
+  { value: "Farmhouse", label: "Farmhouse" },
 ];
-;
 
 export const plotOwnershipOptions = [
   { value: "Freehold", label: "Freehold" },

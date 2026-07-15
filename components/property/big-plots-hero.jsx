@@ -4,7 +4,7 @@ import { MdLandscape } from "react-icons/md";
 
 const BigPlotsHero = () => {
   return (
-    <section className="container mx-auto mt-10 px-4 lg:px-[5.4rem] mb-16">
+    <section className="container mx-auto mt-6 px-4 lg:px-[5.4rem] mb-10">
       <div
         className="rounded-2xl overflow-hidden shadow-xl
         bg-gradient-to-r from-[#064e3b] via-[#047857] to-[#16a34a]"

@@ -71,7 +71,7 @@ const TopAgents_Section = ({ selectedCity = "All" }) => {
   if (!displayAgents.length) return null;
 
   return (
-    <section className="mt-10 sm:mt-16 mb-8 px-2">
+    <section className="mt-6 sm:mt-8 mb-6 px-2">
       <div className="container mx-auto px-2 sm:px-4 lg:px-20 relative">
         {/* Heading */}
         <div className="mb-6">

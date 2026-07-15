@@ -17,6 +17,7 @@ const transparentHeaderRoutes = [
   "/alwar",
   "/jodhpur",
   "/kota",
+  "/kishangarh",
   "/services",
   "/about",
   "/blogs",
@@ -41,7 +42,7 @@ const AppLayout = ({ children }) => {
       <ScrollToTopOnFirstVisit />
       <Navbar />
 
-      <main className={`flex-grow ${hasHeroUnderHeader ? "" : "pt-16 md:pt-20"}`}>
+      <main className={`flex-grow ${hasHeroUnderHeader ? "" : "pt-16"}`}>
         <SyncGuestSaves />
         {children}
       </main>

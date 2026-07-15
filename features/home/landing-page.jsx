@@ -106,6 +106,11 @@ const citySEO = {
     description:
       "#1 platform to buy and sell plots in Ajmer. Explore residential, industrial and commercial plots for sale at the best prices.",
   },
+  kishangarh: {
+    title: "Buy & Sell Residential, Commercial and Industrial Plots in Kishangarh",
+    description:
+      "#1 platform to buy and sell plots in Kishangarh. Explore residential, industrial and commercial plots for sale at the best prices.",
+  },
   udaipur: {
     title: "Buy & Sell Residential, Commercial and Industrial Plots in Udaipur",
     description:
@@ -184,6 +189,18 @@ const createSlug = (text) =>
           image:
             "https://res.cloudinary.com/dz6qkksvj/image/upload/f_auto,q_auto:best/v1781074851/Plotpatta-Banner_3_ln8kmk.webp",
           link: "plot/jaipur/residential/tonk-road/dpm-royal-enclave-648",
+        },
+      ],
+      Kishangarh: [
+        {
+          image:
+            "https://res.cloudinary.com/dz6qkksvj/image/upload/f_auto,q_auto:best/v1781074852/Plotpatta-banner-2_3_p5lvzp.webp",
+          link: "plot/jaipur/residential/tonk-road/dpm-royal-enclave-648",
+        },
+        {
+          image:
+            "https://res.cloudinary.com/dz6qkksvj/image/upload/f_auto,q_auto:best/v1781074851/Plotpatta-Banner_3_ln8kmk.webp",
+          link: "plot/jaipur/residential/mahapura/shree-govind-residency-690",
         },
       ],
     };
@@ -559,7 +576,7 @@ useEffect(() => {
     relative w-full
     h-[396px]
     min-h-0
-    mb-24
+    mb-20
     transition-all duration-700
     cursor-pointer
     overflow-visible
@@ -666,6 +683,7 @@ items-center
           <SelectContent>
             <SelectItem value="Kota">Kota</SelectItem>
             <SelectItem value="Jaipur">Jaipur</SelectItem>
+            <SelectItem value="Kishangarh">Kishangarh</SelectItem>
             <SelectItem value="Jodhpur">Jodhpur</SelectItem>
             <SelectItem value="Ajmer">Ajmer</SelectItem>
             <SelectItem value="Udaipur">Udaipur</SelectItem>
@@ -688,6 +706,7 @@ items-center
             <SelectItem value="Residential">Residential</SelectItem>
             <SelectItem value="Commercial">Commercial</SelectItem>
             <SelectItem value="Industrial">Industrial</SelectItem>
+            <SelectItem value="Farmhouse">Farmhouse</SelectItem>
           </SelectContent>
         </Select>
       </div>
@@ -846,6 +865,7 @@ items-center
         <SelectContent>
           <SelectItem value="Kota">Kota</SelectItem>
             <SelectItem value="Jaipur">Jaipur</SelectItem>
+            <SelectItem value="Kishangarh">Kishangarh</SelectItem>
             <SelectItem value="Jodhpur">Jodhpur</SelectItem>
             <SelectItem value="Ajmer">Ajmer</SelectItem>
             
@@ -861,6 +881,7 @@ items-center
           <SelectItem value="Residential">Residential</SelectItem>
           <SelectItem value="Commercial">Commercial</SelectItem>
           <SelectItem value="Industrial">Industrial</SelectItem>
+          <SelectItem value="Farmhouse">Farmhouse</SelectItem>
         </SelectContent>
       </Select>
 
@@ -1001,7 +1022,7 @@ items-center
     </div>
     </div>
       {/* 🔹 Branding + Trust Line */}
-<div className="flex flex-col items-center text-center space-y-2 mb-12">
+<div className="flex flex-col items-center text-center space-y-2 mb-6">
 
   {/* BRAND */}
   <h2 className="text-3xl md:text-4xl font-bold tracking-tight bg-gradient-to-r from-[#1F4B43] to-[#3FA796] bg-clip-text text-transparent">

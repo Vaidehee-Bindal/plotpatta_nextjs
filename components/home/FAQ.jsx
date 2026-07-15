@@ -44,7 +44,7 @@ const FAQ = () => {
   };
 
   return (
-    <section className="mt-6 mb-14 px-2 sm:mt-6 bg-transparent py-0 rounded-2xl">
+    <section className="mt-4 mb-8 px-2 sm:mt-4 bg-transparent py-0 rounded-2xl">
       <div className="container mx-auto px-3 lg:px-20">
         
         {/* Heading */}

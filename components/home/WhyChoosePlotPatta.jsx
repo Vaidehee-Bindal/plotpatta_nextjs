@@ -19,7 +19,7 @@ const WhyChoosePlotPatta = () => {
   ];
 
   return (
-    <section className="container mx-auto px-4 lg:px-20 py-12">
+    <section className="container mx-auto px-4 lg:px-20 py-8">
       <div className="flex flex-col lg:flex-row items-center gap-14">
         {/* Image Section */}
      <div className="w-full lg:w-1/2 h-[300px] sm:h-[400px] lg:h-[500px]">

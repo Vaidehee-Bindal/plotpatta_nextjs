@@ -52,7 +52,7 @@ const filteredProjects = (CityFeaturedProjects || []).filter((project) => {
   const shuffledProjects = dailyShuffle(filteredProjects);
 
   return (
-    <div className="container mx-auto px-3 mt-8 sm:mt-12 lg:px-20 md:px-28  bg-gray-50 relative">
+    <div className="container mx-auto px-3 mt-4 sm:mt-6 lg:px-20 md:px-28  bg-gray-50 relative">
       <div className="flex justify-between items-center px-2 mb-4">
   <div className="mb-2 flex flex-col items-start text-start w-full">
     <div className="relative">

@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 
 const NewLaunchProject = () => {
   return (
-<div className="min-h-[16rem] mt-4 mb-14 container mx-auto px-4 sm:px-5 md:px-8 lg:px-20">
+<div className="min-h-[16rem] mt-2 mb-8 container mx-auto px-4 sm:px-5 md:px-8 lg:px-20">
   <div className="w-full mx-auto">
 
     {/* Header */}
