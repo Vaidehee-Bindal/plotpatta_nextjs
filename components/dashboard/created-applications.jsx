@@ -20,7 +20,6 @@ const CreatedApplications = () => {
 
   useEffect(() => {
     fnApplications();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   if (loadingApplications) {
@@ -43,6 +42,7 @@ const CreatedApplications = () => {
 };
 
 export default CreatedApplications;
+
 
 
 

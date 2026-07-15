@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+// React import unnecessary with automatic JSX runtime
 
 const WhyChoosePlotPatta = () => {
   const points = [

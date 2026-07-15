@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect } from "react";
 import { useNavigate } from "@/components/shared/navigation";
 import { useSession } from "@/components/shared/clerk";
 import { FaMapMarkerAlt, FaArrowRight } from "react-icons/fa";

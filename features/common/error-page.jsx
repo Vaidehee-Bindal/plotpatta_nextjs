@@ -1,4 +1,3 @@
-import React from 'react';
 import { Link } from '@/components/shared/navigation';
 
 const ErrorPage = () => {

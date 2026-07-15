@@ -17,6 +17,10 @@ const transparentHeaderRoutes = [
   "/alwar",
   "/jodhpur",
   "/kota",
+  "/services",
+  "/about",
+  "/blogs",
+  "/packages",
 ];
 
 const AppLayout = ({ children }) => {

@@ -8,7 +8,7 @@ import { saveProperty } from "@/services/property";
 
 const LOCAL_KEY = "savedJobs";
 
-const useSavedJobs = (jobId, savedInit = false) => {
+const useSavedJobs = (jobId, savedInit = false, onUnsave) => {
   const { user } = useUser();
   const [saved, setSaved] = useState(savedInit);
   const {
@@ -58,6 +58,7 @@ const toggleSave = async () => {
 };
 
 export default useSavedJobs;
+
 
 
 

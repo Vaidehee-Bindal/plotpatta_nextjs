@@ -8,8 +8,8 @@ const Contactus = () => {
   return (
     
     <>
-<div className="bg-[#f9f9f9] text-gray-800 mt-20">
-        <main className="max-w-6xl mx-auto px-4 sm:px-8 lg:px-4 py-10 mb-12">
+<div className="bg-[#f9f9f9] text-gray-800">
+  <main className="max-w-6xl mx-auto px-4 sm:px-8 lg:px-4 py-10 mb-12">
           <div className="flex flex-col md:flex-row gap-12 lg:gap-20 items-center md:items-start">
             {/* Left: Contact Info */}
             <div className="md:w-1/2 space-y-8">

@@ -232,7 +232,7 @@ const renderAuthButton = () => {
 
   return (
 <nav
-  className={`w-full h-16 md:h-20 fixed top-0 left-0 z-50 transition-all duration-300 
+  className={`w-full h-16 fixed top-0 left-0 z-50 transition-all duration-300 
   ${
     isTransparentPage
       ? isScrolled
@@ -246,16 +246,17 @@ const renderAuthButton = () => {
         {/* Logo */}
 <Link to="/" className="flex items-center">
   <img
-    src="https://res.cloudinary.com/dz6qkksvj/image/upload/w_160,h_48,c_fill,f_auto,q_auto/v1776766391/plotpatta-logo-removebg-preview_tvxfvw.png"
+    src="https://res.cloudinary.com/dz6qkksvj/image/upload/w_200,h_60,c_fill,f_auto,q_auto/v1776766391/plotpatta-logo-removebg-preview_tvxfvw.png"
     alt="PlotPatta Logo"
     decoding="async"
-    width="160"
-    height="48"
+    width="200"
+    height="60"
     draggable={false}
     className="
-      h-10
-      md:h-12
+      h-[3rem]
+      md:h-[3.75rem]
       w-auto
+      max-w-[200px]
       object-contain
     "
   />

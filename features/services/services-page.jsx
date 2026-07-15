@@ -39,13 +39,13 @@ export default function Services() {
 
   return (
     <>
-<div className="max-w-7xl mx-auto px-6 pt-12 mt-12 mb-10 pb-5">
+<div className="max-w-7xl mx-auto px-6 pt-16 md:pt-20 mt-0 mb-8 pb-4">
       {/* Page Header */}
-      <div className="text-center">
-        <h2 className="text-4xl font-bold text-green-700 mb-2">
+      <div className="text-center mb-8 md:mb-10">
+        <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-green-700 mb-1">
           Our Services
         </h2>
-        <p className="text-base text-gray-600 mb-12">
+        <p className="text-sm md:text-base text-gray-600 max-w-3xl mx-auto leading-relaxed">
           Comprehensive solutions to guide you at every step of your property journey.  
         </p>
       </div>

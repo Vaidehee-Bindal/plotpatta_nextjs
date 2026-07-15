@@ -1,6 +1,6 @@
 "use client";
 
-/* eslint-disable react/prop-types */
+ 
 import {
   Card,
   CardContent,
@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useNavigate } from "@/components/shared/navigation";
+import { useUser } from "@/components/shared/clerk";
 import { useCallback, useMemo, useRef, useState } from "react";
 import useSavedJobs from "@/hooks/useSavedJobs";
 import { ApplyJobDrawer } from "@/components/property/apply-job";
@@ -49,6 +50,7 @@ const CitytopProject_Card = ({
 
 }) => {
   const navigate = useNavigate();
+  const { user } = useUser();
   const { saved, toggleSave, loading } = useSavedJobs(job.id);
   const copyTimeout = useRef(null);
   const [copied, setCopied] = useState(false);
@@ -217,7 +219,7 @@ src={getOptimizedUrl(coverImage, 600, 400)}
     alt={job.title || "listing"}
     loading="eager"
     decoding="async"
-    fetchpriority="high"
+    fetchPriority="high"
     width="600"
     height="400"
     onLoad={() => setImageLoaded(true)}
@@ -502,6 +504,7 @@ bg-gradient-to-bl from-[#a7f3d0] via-[#ffffff] to-[#d1fae5] ">
 };
 
 export default CitytopProject_Card;
+
 
 
 

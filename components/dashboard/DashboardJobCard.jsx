@@ -1,6 +1,6 @@
 "use client";
 
-/* eslint-disable react/prop-types */
+ 
 import {
   Card,
   CardContent,
@@ -107,7 +107,7 @@ const priceDisplay = useMemo(() => {
       src={getOptimizedUrl(images?.[0])}
       alt={job.title || "Property"}
       loading="lazy"
-      fetchpriority="auto"
+      fetchPriority="auto"
       decoding="async"
       width="900"
       height="600"

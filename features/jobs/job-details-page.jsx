@@ -131,7 +131,7 @@ const JobDetails = () => {
           🚀 Apply for this role
         </h2>
         <form
-      action="https://getform.io/f/amdyjkjb" method="POST" enctype="multipart/form-data"
+      action="https://getform.io/f/amdyjkjb" method="POST" encType="multipart/form-data"
   className="space-y-6"
           // encType="multipart/form-data"
         >

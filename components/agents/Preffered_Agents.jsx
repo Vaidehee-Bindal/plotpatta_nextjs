@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo } from "react";
+import { useMemo } from "react";
 import BrokerCard from "@/components/agents/BrokerCard";
 import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
 import {

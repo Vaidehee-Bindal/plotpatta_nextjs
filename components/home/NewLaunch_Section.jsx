@@ -1,4 +1,4 @@
-import React from "react";
+// React import unnecessary with automatic JSX runtime
 import { motion } from "framer-motion";
 
 const NewLaunchProject = () => {

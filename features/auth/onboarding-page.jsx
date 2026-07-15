@@ -38,7 +38,7 @@ const Onboarding = () => {
   }
 
   return (
-    <div className="flex flex-col items-center justify-center px-6 min-h-screen">
+    <div className="flex flex-col items-center justify-center px-6 pt-6 pb-10 min-h-[calc(100vh-4rem)]">
       <h2 className="text-green-700 font-extrabold text-5xl sm:text-6xl tracking-tight text-center">
         Choose Your Role
       </h2>

@@ -1,6 +1,6 @@
 "use client";
 
-/* eslint-disable react/prop-types */
+ 
 import {
   Card, CardContent, CardHeader, CardTitle, CardDescription,
 } from "@/components/ui/card";
@@ -9,10 +9,7 @@ import {
 } from "@/components/ui/dialog";
 import {
   Ruler, MoveHorizontal, LayoutGrid,
-  Heart, MapPin, Sparkles,
-  Radar,
-  RadarIcon,
-  BadgeCheck,
+  Heart, RadarIcon, BadgeCheck,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link, useNavigate } from "@/components/shared/navigation";
@@ -23,7 +20,7 @@ import { useCallback, useMemo, useState } from "react";
 import { MdVerified } from "react-icons/md";
 import useSavedJobs from "@/hooks/useSavedJobs";
 import { ApplyJobDrawer } from "./apply-job";
-import { TOP_AGENT_IDS, AGENT_MAP } from "@/data/TopBrokers";
+import { TOP_AGENT_IDS } from "@/data/TopBrokers";
 import React from "react";
 
 const JobCard = ({
@@ -91,7 +88,7 @@ const coverImage =
     const key = Array.isArray(job.highlights) && job.highlights.length > 0 ? "highlights" : "nearby";
     const data = job[key];
     return Array.isArray(data) && data.length > 0 ? data.slice(0, 2) : [];
-  }, [job.highlights, job.nearby]);
+  }, [job]);
 
 
 const formatPrice = (price) => {
@@ -113,16 +110,7 @@ const priceDisplay = useMemo(() => {
   if (min > 0) return formatPrice(min);
 
   return "Price on Request";
-}, [job?.min_price, job?.max_price, job?.price]);;
-
-   const perSqftRate = useMemo(() => {
-    if (job.per_sqft_price) return `Starts @ ₹ ${Number(job.per_sqft_price).toLocaleString("en-IN")}/sq.ft.`;
-    if (job.price && job.area_sqft) {
-      const rate = Math.round(job.price / job.area_sqft);
-      return `Avg. Price ₹ ${rate.toLocaleString("en-IN")}/sq.ft.`;
-    }
-    return "Price on Request";
-  }, [job.per_sqft_price, job.price, job.area_sqft]);
+}, [job?.min_price, job?.max_price, job?.price]);
 
   const hasValidPrice = useMemo(() => {
   const min = job?.min_price || job?.price;
@@ -130,7 +118,6 @@ const priceDisplay = useMemo(() => {
 }, [job?.min_price, job?.price]);
 
 const isTopAgent = TOP_AGENT_IDS.includes(job?.user_id);
-const agent = AGENT_MAP[job?.user_id];
 
   return (
  <Card
@@ -327,7 +314,7 @@ const agent = AGENT_MAP[job?.user_id];
   src={getOptimizedUrl(coverImage)}
   alt={job?.title || "Property"}
   loading={index < 2 ? "eager" : "lazy"}
-  fetchpriority={index < 1 ? "high" : "auto"}
+  fetchPriority={index < 1 ? "high" : "auto"}
   decoding="async"
   width="600"
   height="400"

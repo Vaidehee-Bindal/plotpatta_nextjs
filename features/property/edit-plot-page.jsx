@@ -442,7 +442,7 @@ const handleSiteImageChange = async (e) => {
         images: existingImages,
         site_plan_image: sitePreviewUrl,
         new_site_plan_image: sitePlanImage,
-        cover_image: selectedImages?.[0] || null,
+        cover_image: existingImages?.[0] || null,
         new_images: selectedFiles,
         verification_docs: existingDocs,
         new_verification_docs: newDocs?.length ? Array.from(newDocs) : [],
@@ -1660,6 +1660,7 @@ const removeNewDoc = (index) => {
 };
 
 export default EditJob;
+
 
 
 

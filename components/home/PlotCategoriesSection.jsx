@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+// React import unnecessary with automatic JSX runtime
 import { FaHome, FaBuilding, FaIndustry } from "react-icons/fa";
 import { useNavigate } from "@/components/shared/navigation";
 

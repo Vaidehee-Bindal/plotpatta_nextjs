@@ -534,7 +534,7 @@ const formatPrice = (price) => {
       alt={`Property Image ${index + 1}`}
       loading="eager"
       decoding="async"
-      fetchpriority={index === 0 ? "high" : "auto"}
+      fetchPriority={index === 0 ? "high" : "auto"}
       width="1400"
       height="900"
       onClick={() => {
@@ -1067,7 +1067,7 @@ const formatPrice = (price) => {
       alt={`Property Image ${index + 1}`}
       loading="eager"
       decoding="async"
-      fetchpriority={index === 0 ? "high" : "auto"}
+      fetchPriority={index === 0 ? "high" : "auto"}
       width="1400"
       height="900"
       onClick={() => {

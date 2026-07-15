@@ -6,7 +6,6 @@ import {
 } from "@/components/ui/card";
 import { Link } from "@/components/shared/navigation";
 
-import React from 'react'
 
 const PlansSelection = () => {
   return (

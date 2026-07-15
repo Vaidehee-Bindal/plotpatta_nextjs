@@ -1,4 +1,4 @@
-/* eslint-disable react/prop-types */
+ 
 import { Calendar, MapPin, PhoneCall, User, Mail } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 

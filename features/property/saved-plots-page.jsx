@@ -78,7 +78,7 @@ useEffect(() => {
 
   
 return (
-  <div className="mt-20 mb-10 px-3 container pt-5 min-h-[70vh]">
+  <div className="mb-10 px-3 container pt-5 min-h-[70vh]">
 {savedJobs?.length ? (
   <>
     <h1 className="text-green-700 dark:gradient-title font-extrabold text-3xl sm:text-5xl text-center pb-8">

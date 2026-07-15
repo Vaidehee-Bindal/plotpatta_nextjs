@@ -1,11 +1,12 @@
 "use client";
 
 import { useLocation, useNavigate, useParams } from "@/components/shared/navigation";
-import React, {
+import {
   useState,
   useEffect,
   Fragment,
   Suspense,
+  useRef,
 } from "react";
 import dynamic from "next/dynamic";
 import { Combobox, Transition } from "@headlessui/react";
@@ -136,7 +137,6 @@ const Landing = () => {
   );
 
 const [loading, setLoading] = useState(false);
-const cache = React.useRef({});
 const createSlug = (text) =>
   text
     ?.toLowerCase()
@@ -194,43 +194,29 @@ const createSlug = (text) =>
 
 
 const [manualBannerIndex, setManualBannerIndex] = useState(null);
-const [direction, setDirection] = useState("next");
-
-
 
 // Auto change every 24 hours for all users
 const dayNumber = Math.floor(Date.now() / (24 * 60 * 60 * 1000));
 const defaultBannerIndex = dayNumber % banners.length;
 
 // Use manual banner if user clicked arrows, otherwise use daily banner
-const bannerIndex =
-  manualBannerIndex !== null
-    ? manualBannerIndex
-    : defaultBannerIndex;
-
+const bannerIndex = manualBannerIndex !== null ? manualBannerIndex : defaultBannerIndex;
 const activeBanner = banners[bannerIndex];
 
+// lightweight cache for search
+const cache = useRef({});
+
 const goNext = () => {
-  setDirection("next");
-
   setManualBannerIndex((prev) => {
-    const current =
-      prev !== null ? prev : defaultBannerIndex;
-
+    const current = prev !== null ? prev : defaultBannerIndex;
     return (current + 1) % banners.length;
   });
 };
 
 const goPrev = () => {
-  setDirection("prev");
-
   setManualBannerIndex((prev) => {
-    const current =
-      prev !== null ? prev : defaultBannerIndex;
-
-    return current === 0
-      ? banners.length - 1
-      : current - 1;
+    const current = prev !== null ? prev : defaultBannerIndex;
+    return current === 0 ? banners.length - 1 : current - 1;
   });
 };
 
@@ -273,8 +259,6 @@ const handleCityChange = (city) => {
   setSelectedCity(city);
 
   if (city.toLowerCase() === "jaipur") {
-    navigate(`/`); // ✅ go to home
-  } else {
     navigate(`/${city.toLowerCase()}`); // other cities
   }
 };
@@ -289,7 +273,6 @@ useEffect(() => {
         setPropertyResults(cache.current[key]);
         return;
       }
-
       try {
         setLoading(true);
 
@@ -300,7 +283,6 @@ useEffect(() => {
 
       } catch (err) {
         console.error(err);
-      } finally {
         setLoading(false);
       }
 
@@ -346,9 +328,6 @@ useEffect(() => {
 
 const handleSelect = (item) => {
   if (typeof item === "object" && item.id) {
-    const city = createSlug(item.city);
-    const type = createSlug(item.plot_type);
-    const locality = createSlug(item.locality);
     const title = createSlug(item.title);
 
     navigate(
@@ -362,8 +341,7 @@ const handleSelect = (item) => {
 const currentCitySlug = (city || "jaipur").toLowerCase();
 const seo = citySEO[currentCitySlug] || citySEO["jaipur"];
 
-const getCityName = (slug) =>
-  slug ? slug.charAt(0).toUpperCase() + slug.slice(1) : "Jaipur";
+// helper removed: unused
 
 
 const canonicalUrl = `https://plotpatta.com${location.pathname}${location.search}`;
@@ -504,14 +482,14 @@ useEffect(() => {
   if (city === "jaipur") {
     navigate("/", { replace: true });
   }
-}, [city]);
+}, [city, navigate]);
 
   useEffect(() => {
-  banners.forEach((banner) => {
-    const img = new Image();
-    img.src = banner.image;
-  });
-}, [selectedCity]);
+    banners.forEach((banner) => {
+      const img = new Image();
+      img.src = banner.image;
+    });
+  }, [selectedCity, banners]);
 
 useEffect(() => {
   const nextIndex = (bannerIndex + 1) % banners.length;
@@ -579,9 +557,9 @@ useEffect(() => {
     group
     hidden sm:block
     relative w-full
-    h-[496px]
+    h-[396px]
     min-h-0
-    mb-36
+    mb-24
     transition-all duration-700
     cursor-pointer
     overflow-visible
@@ -659,19 +637,19 @@ loading="eager"
 )}
 
 
-               <div className="absolute inset-x-0 -bottom-24 z-10 flex justify-center px-4 md:px-8">
+               <div className="absolute inset-x-0 -bottom-20 z-10 flex justify-center px-4 md:px-8">
                  <div
 className="
 hidden sm:flex
 w-full
-max-w-5xl
+max-w-[850px]
 flex-col
 items-center
 "
                    onClick={(e) => e.stopPropagation()}
                  >
                    {/* Desktop */}
-                  <div className="w-full max-w-5xl bg-yellow-300 p-5 md:p-6  rounded-xl shadow-xl">
+                  <div className="w-full max-w-[850px] min-h-[120px] bg-yellow-300 px-5 py-5 rounded-2xl shadow-[0_10px_30px_rgba(0,0,0,0.18)]">
 
     <div className="flex flex-col md:flex-row gap-4 items-end">
 

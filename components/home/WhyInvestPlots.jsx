@@ -1,4 +1,4 @@
-import React from "react";
+// React import unnecessary with automatic JSX runtime
 import { FaChartLine, FaUniversity, FaLeaf, FaHome } from "react-icons/fa";
 
 const reasons = [

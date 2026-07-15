@@ -1,6 +1,6 @@
 "use client";
 
-/* eslint-disable react/prop-types */
+ 
 import {
     Drawer,
     DrawerClose,

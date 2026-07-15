@@ -719,7 +719,7 @@ const preferredAgentPlan =   {
   const activePlan = plans.find((p) => p.id === selected);
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-50 to-white px-4 py-12 mt-10">
+    <div className="min-h-screen bg-gradient-to-b from-gray-50 to-white px-4 pt-24 pb-12 mt-0">
 
 <div className="
   max-w-7xl

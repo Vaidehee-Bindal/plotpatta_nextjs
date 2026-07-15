@@ -13,7 +13,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 
-/* eslint-disable react/prop-types */
+ 
 import {
   Card,
   CardContent,
@@ -44,7 +44,7 @@ import { MdVerified } from "react-icons/md";
 import useEmblaCarousel from "embla-carousel-react";
 
 // 🔽 Reusable Card Component
-const ProjectCard = ({ item }) => {
+const ProjectCard = ({ item, refreshJobs }) => {
 
     const [verified, setVerified] = useState(item.verified || false);
     const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true });
@@ -99,7 +99,7 @@ const handleStatusChange = (value) => {
   const isOpen = value === "open";
     setStatus(value);
   fnHiringStatus(isOpen).then(() => {
-    if (props.refreshJobs) props.refreshJobs(); // fetch latest jobs
+    if (refreshJobs) refreshJobs(); // fetch latest jobs
   });
 };
 
@@ -518,6 +518,7 @@ const AdminPanel = () => {
 };
 
 export default AdminPanel;
+
 
 
 

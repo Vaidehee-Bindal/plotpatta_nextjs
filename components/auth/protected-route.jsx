@@ -1,6 +1,6 @@
 "use client";
 
-/* eslint-disable react/prop-types */
+ 
 import { Navigate, useLocation } from "@/components/shared/navigation";
 import { SignInButton, SignUpButton, useUser } from "@/components/shared/clerk";
 import { FaSignInAlt, FaUserPlus } from "react-icons/fa";

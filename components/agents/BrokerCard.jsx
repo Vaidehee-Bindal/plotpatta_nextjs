@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import { useState } from "react";
 import { FaPhoneAlt, FaWhatsapp, FaTimes } from "react-icons/fa";
 
 const BrokerCard = ({ broker }) => {

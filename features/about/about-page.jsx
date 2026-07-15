@@ -7,7 +7,7 @@ const AboutUs = () => {
     <>
 <div className="bg-white text-gray-800">
       {/* Hero Section */}
-     <section className="relative overflow-hidden bg-gradient-to-br from-green-50 via-white to-yellow-50 py-20 px-6 lg:px-16">
+    <section className="relative overflow-hidden bg-gradient-to-br from-green-50 via-white to-yellow-50 pt-24 pb-20 px-6 lg:px-16">
   
   {/* Background Glow */}
   <div className="absolute top-0 left-0 w-72 h-72 bg-green-200/20 rounded-full blur-3xl"></div>

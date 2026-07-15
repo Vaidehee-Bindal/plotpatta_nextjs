@@ -16,7 +16,8 @@ const nextConfig = {
     return [
       { source: "/aboutus", destination: "/about", permanent: true },
       { source: "/contact-us", destination: "/contact", permanent: true },
-      { source: "/properties", destination: "/property", permanent: true },
+      // Make plural `/properties` the canonical path used across the app
+      { source: "/property", destination: "/properties", permanent: true },
       {
         source: "/plot/:city/:plotType/:locality/:slug",
         destination: "/properties/:slug",
@@ -35,7 +36,8 @@ const nextConfig = {
     ];
   },
   reactStrictMode: true,
-  eslint: { ignoreDuringBuilds: true },
+  // Ensure lint problems surface during CI/builds; set to false to fail builds on lint issues
+  eslint: { ignoreDuringBuilds: false },
   images: {
     formats: ["image/avif", "image/webp"],
     remotePatterns: [

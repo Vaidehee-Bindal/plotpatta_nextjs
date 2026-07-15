@@ -97,6 +97,9 @@ app.post("/webhooks/clerk", async (req, res) => {
 
 app.listen(5000, () => {
   console.log("🚀 Server running on http://localhost:5000");
+  console.warn(
+    "Note: This standalone Express server is deprecated if you use the Next App Router webhook at /api/webhooks/clerk. Keep this file only if you intend to deploy a separate webhook service."
+  );
 });
 
 

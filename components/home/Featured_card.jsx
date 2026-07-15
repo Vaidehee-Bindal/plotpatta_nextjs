@@ -1,6 +1,6 @@
 "use client";
 
-/* eslint-disable react/prop-types */
+ 
 import {
   Card,
   CardContent,
@@ -17,6 +17,7 @@ import { MdVerified } from "react-icons/md";
 import useSavedJobs from "@/hooks/useSavedJobs";
 import { ApplyJobDrawer } from "@/components/property/apply-job";
 import { useNavigate } from "@/components/shared/navigation";
+import { useUser } from "@/components/shared/clerk";
 import { FaRoad } from "react-icons/fa";
 
 const slugify = (text) =>
@@ -45,6 +46,7 @@ const getOptimizedUrl = (
 
 const Featured_Card = ({ job, fn: fnJob, onjobAction = () => {}, showDelete = false }) => {
   const navigate = useNavigate();
+  const { user } = useUser();
   const { saved, toggleSave, loading } = useSavedJobs(job.id);
   const { fn: fnDelete } = useFetch(deleteJob, { job_id: job.id });
   const [copied, setCopied] = useState(false);
@@ -469,6 +471,7 @@ const coverImage =
 };
 
 export default Featured_Card;
+
 
 
 

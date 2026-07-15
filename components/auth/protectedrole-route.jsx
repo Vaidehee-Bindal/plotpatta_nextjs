@@ -1,6 +1,6 @@
 "use client";
 
-/* eslint-disable react/prop-types */
+ 
 import { Navigate, useLocation } from "@/components/shared/navigation";
 import { useUser } from "@/components/shared/clerk";
 
