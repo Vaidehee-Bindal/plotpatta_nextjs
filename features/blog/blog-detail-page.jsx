@@ -1,8 +1,10 @@
 "use client";
 
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import React, { useState, useMemo, useEffect } from "react";
-import { useParams } from "@/components/shared/navigation";
+import { useParams } from "next/navigation";
 import blogs from "@/features/blog/data/blog.json";
+import { Helmet } from "react-helmet-async";
 import {
   FaWhatsapp,
   FaTwitter,
@@ -22,25 +24,45 @@ const BlogDetail = () => {
   const [views, setViews] = useState(0);
   const [likes, setLikes] = useState(0);
   const [liked, setLiked] = useState(false);
+  const [copied, setCopied] = useState(false);
 
   const shareUrl = `https://plotpatta.com/blog/${slug}`;
+// ✅ TOC (heading + subsection support)
+const headings = useMemo(() => {
+  if (!blog?.content) return [];
 
-  // ✅ TOC (heading + subsection support)
-  const headings = useMemo(() => {
-    if (!blog?.content) return [];
+  return blog.content
+    .map((b, i) => {
+      if (b.type === "heading") {
+        return {
+          id: `heading-${i}`,
+          text: b.text,
+        };
+      }
 
-    return blog.content
-      .map((b, i) => {
-        if (b.type === "heading") {
-          return { id: `heading-${i}`, text: b.text };
-        }
-        if (b.type === "subsection") {
-          return { id: `heading-${i}`, text: b.title };
-        }
-        return null;
-      })
-      .filter(Boolean);
-  }, [blog]);
+      if (b.type === "subsection") {
+
+        // ❌ Don't include FAQ questions in TOC
+        const insideFAQ = blog.content
+          .slice(0, i)
+          .some(
+            (item) =>
+              item.type === "heading" &&
+              item.text.trim().toLowerCase() === "faqs"
+          );
+
+        if (insideFAQ) return null;
+
+        return {
+          id: `heading-${i}`,
+          text: b.title,
+        };
+      }
+
+      return null;
+    })
+    .filter(Boolean);
+}, [blog]);
 
   // 👁️ VIEWS
   useEffect(() => {
@@ -104,8 +126,6 @@ const BlogDetail = () => {
     );
   }
 
-  const [copied, setCopied] = useState(false);
-
 const handleCopy = () => {
   navigator.clipboard.writeText(shareUrl);
   setCopied(true);
@@ -117,8 +137,13 @@ const handleCopy = () => {
 
   return (
     <>
-{/* HEADER */}
-      <div className="bg-gray-50 border-b mt-16">
+      <Helmet>
+        <title>{blog.metaTitle}</title>
+        <meta name="description" content={blog.metaDescription} />
+      </Helmet>
+
+      {/* HEADER */}
+      <div className="bg-gray-50 border-b mt-0">
         <div className="max-w-6xl mx-auto px-4 py-8">
 
           <h1 className="text-3xl md:text-4xl font-semibold text-gray-900">
@@ -286,19 +311,64 @@ const handleCopy = () => {
     }
 
     // SUBSECTION
-    if (block.type === "subsection") {
-      return (
-        <div key={i} className="mt-6">
-          <h3 className="text-xl font-semibold text-gray-900">
-            {block.title}
-          </h3>
+if (block.type === "subsection") {
 
-          <p className="mt-2 text-gray-700">
-            {block.text}
-          </p>
-        </div>
+  // Check if we're inside the FAQ section
+  const isFAQ =
+    blog.content
+      .slice(0, i)
+      .some(
+        (item) =>
+          item.type === "heading" &&
+          item.text.toLowerCase() === "faqs"
       );
-    }
+
+  if (isFAQ) {
+    return (
+      <Accordion
+        key={i}
+        type="single"
+        collapsible
+        className="border rounded-lg"
+      >
+        <AccordionItem value={`faq-${i}`}>
+          <AccordionTrigger className="text-left font-semibold">
+            {block.title}
+          </AccordionTrigger>
+
+          <AccordionContent>
+            <p className="text-gray-700 leading-7">
+              {block.text}
+            </p>
+          </AccordionContent>
+        </AccordionItem>
+      </Accordion>
+    );
+  }
+
+  return (
+    <div key={i} className="mt-6">
+      <h3
+        id={`heading-${i}`}
+        className="text-xl font-semibold text-gray-900"
+      >
+        {block.title}
+      </h3>
+
+      <p
+  className="
+    mt-2
+    text-gray-700
+    [&_a]:text-blue-600
+    [&_a]:underline
+    [&_a]:font-medium
+    hover:[&_a]:text-blue-800
+  "
+  dangerouslySetInnerHTML={{ __html: block.text }}
+/>
+    </div>
+  );
+}
 
     // IMAGE
     if (block.type === "image") {
@@ -401,10 +471,3 @@ const handleCopy = () => {
 };
 
 export default BlogDetail;
-
-
-
-
-
-
-
