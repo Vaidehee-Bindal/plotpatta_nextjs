@@ -3,6 +3,10 @@ import BlogCard from "@/features/blog/components/blog-card";
 import BlogHero from "@/features/blog/components/blog-hero";
 
 const BlogPage = () => {
+  const sortedBlogs = [...blogs].sort(
+    (a, b) => new Date(b.date) - new Date(a.date)
+  );
+
   return (
     <>
       <BlogHero />
@@ -14,7 +18,7 @@ const BlogPage = () => {
           </h1>
 
           <span className="text-sm text-gray-500">
-            {blogs.length} Articles
+            {sortedBlogs.length} Articles
           </span>
         </div>
 
@@ -28,7 +32,7 @@ const BlogPage = () => {
             lg:gap-7
           "
         >
-          {blogs.map((blog) => (
+          {sortedBlogs.map((blog) => (
             <BlogCard
               key={blog.slug}
               blog={blog}
