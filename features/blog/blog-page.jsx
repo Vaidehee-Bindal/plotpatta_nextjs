@@ -1,6 +1,3 @@
-"use client";
-
-import React from "react";
 import blogs from "@/features/blog/data/blog.json";
 import BlogCard from "@/features/blog/components/blog-card";
 import BlogHero from "@/features/blog/components/blog-hero";
@@ -8,7 +5,7 @@ import BlogHero from "@/features/blog/components/blog-hero";
 const BlogPage = () => {
   return (
     <>
-<BlogHero />
+      <BlogHero />
 
       <section className="container mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14">
         <div className="flex items-center justify-between mb-8">
@@ -33,7 +30,7 @@ const BlogPage = () => {
         >
           {blogs.map((blog) => (
             <BlogCard
-              key={blog.id}
+              key={blog.slug}
               blog={blog}
             />
           ))}
@@ -44,8 +41,3 @@ const BlogPage = () => {
 };
 
 export default BlogPage;
-
-
-
-
-

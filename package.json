@@ -5,6 +5,7 @@
     "type":  "module",
     "scripts":  {
                     "dev":  "next dev",
+                    "prebuild": "node scripts/generate-blog-sitemap.js",
                     "build":  "next build",
                     "start":  "next start",
                     "lint":  "eslint .",

@@ -2154,7 +2154,7 @@ className="
           text-green-700
           hover:bg-gray-100
         "
-        onClick={() => navigate("/post-property")}
+        onClick={() => navigate("/plans")}
       >
         Post Property Free
       </Button>

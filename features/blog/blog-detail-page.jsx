@@ -1,10 +1,10 @@
 "use client";
 
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { Button } from "@/components/ui/button";
+import { ArrowRight } from "lucide-react";
 import React, { useState, useMemo, useEffect } from "react";
-import { useParams } from "next/navigation";
 import blogs from "@/features/blog/data/blog.json";
-import { Helmet } from "react-helmet-async";
 import {
   FaWhatsapp,
   FaTwitter,
@@ -13,9 +13,7 @@ import {
   FaThumbsUp
 } from "react-icons/fa";
 
-const BlogDetail = () => {
-  const { slug } = useParams();
-
+const BlogDetail = ({ slug }) => {
   const blog = useMemo(() => {
     return blogs.find((b) => b.slug === slug);
   }, [slug]);
@@ -26,8 +24,15 @@ const BlogDetail = () => {
   const [liked, setLiked] = useState(false);
   const [copied, setCopied] = useState(false);
 
-  const shareUrl = `https://plotpatta.com/blog/${slug}`;
-// ✅ TOC (heading + subsection support)
+  const shareUrl = `https://plotpatta.com/blogs/${slug}`;
+  const isTopLocationsBlog =
+    blog?.slug === "best-locations-to-buy-plot-in-jaipur";
+  const isFAQHeading = (item) =>
+    item?.type === "heading" &&
+    ["faqs", "frequently asked questions"].includes(
+      item.text?.trim().toLowerCase()
+    );
+// TOC includes top-level content sections only.
 const headings = useMemo(() => {
   if (!blog?.content) return [];
 
@@ -35,27 +40,8 @@ const headings = useMemo(() => {
     .map((b, i) => {
       if (b.type === "heading") {
         return {
-          id: `heading-${i}`,
+          id: b.anchorId || `heading-${i}`,
           text: b.text,
-        };
-      }
-
-      if (b.type === "subsection") {
-
-        // ❌ Don't include FAQ questions in TOC
-        const insideFAQ = blog.content
-          .slice(0, i)
-          .some(
-            (item) =>
-              item.type === "heading" &&
-              item.text.trim().toLowerCase() === "faqs"
-          );
-
-        if (insideFAQ) return null;
-
-        return {
-          id: `heading-${i}`,
-          text: b.title,
         };
       }
 
@@ -75,11 +61,11 @@ const headings = useMemo(() => {
     const storedViews =
       Number(localStorage.getItem(`views-count-${slug}`)) || 27;
 
-    if (!lastViewed || now - lastViewed > 24 * 60 * 60 * 1000) {
+    if (!lastViewed || now - Number(lastViewed) > 24 * 60 * 60 * 1000) {
       const newViews = storedViews + 1;
 
-      localStorage.setItem(`views-count-${slug}`, newViews);
-      localStorage.setItem(viewKey, now);
+      localStorage.setItem(`views-count-${slug}`, String(newViews));
+      localStorage.setItem(viewKey, String(now));
 
       setViews(newViews);
     } else {
@@ -112,7 +98,7 @@ const headings = useMemo(() => {
       localStorage.setItem(`liked-${slug}`, "true");
     }
 
-    localStorage.setItem(`likes-${slug}`, updatedLikes);
+    localStorage.setItem(`likes-${slug}`, String(updatedLikes));
     setLikes(updatedLikes);
     setLiked(!liked);
   };
@@ -135,16 +121,48 @@ const handleCopy = () => {
   }, 2000);
 };
 
+const getSectionHeadingIndex = (index) => {
+  for (let contentIndex = index - 1; contentIndex >= 0; contentIndex -= 1) {
+    if (blog.content[contentIndex]?.type === "heading") {
+      return contentIndex;
+    }
+  }
+
+  return -1;
+};
+
+const isFAQSubsection = (index) => {
+  const sectionHeadingIndex = getSectionHeadingIndex(index);
+  return (
+    blog.content[index]?.type === "subsection" &&
+    sectionHeadingIndex !== -1 &&
+    isFAQHeading(blog.content[sectionHeadingIndex])
+  );
+};
+
+const faqSubsections = blog.content
+  .map((item, index) => ({ ...item, index }))
+  .filter((item) => isFAQSubsection(item.index));
+
+const firstFAQSubsectionIndex = faqSubsections[0]?.index;
+
+const isTopLocationsBulletSubsection = (index) => {
+  if (!isTopLocationsBlog || blog.content[index]?.type !== "subsection") {
+    return false;
+  }
+
+  const currentTitle = blog.content[index]?.title?.trim();
+  const nextBlock = blog.content[index + 1];
+  const isAreaIntro = currentTitle && nextBlock?.type === "subsection" && !nextBlock.title?.trim();
+
+  return !isAreaIntro;
+};
+
   return (
     <>
-      <Helmet>
-        <title>{blog.metaTitle}</title>
-        <meta name="description" content={blog.metaDescription} />
-      </Helmet>
-
       {/* HEADER */}
-      <div className="bg-gray-50 border-b mt-0">
-        <div className="max-w-6xl mx-auto px-4 py-8">
+      <div className="bg-gray-50 border-b">
+        <div className="max-w-6xl mx-auto px-4 py-10">
 
           <h1 className="text-3xl md:text-4xl font-semibold text-gray-900">
             {blog.title}
@@ -219,7 +237,7 @@ const handleCopy = () => {
       </div>
 
       {/* MAIN */}
-    <div className="max-w-6xl mx-auto px-4 py-10 grid grid-cols-1 lg:grid-cols-[250px_1fr] gap-10">
+    <div className="max-w-6xl mx-auto px-4 py-10 grid grid-cols-1 lg:grid-cols-[250px_minmax(0,1fr)] gap-10">
 
         {/* LEFT */}
         <div className="hidden lg:block">
@@ -235,7 +253,7 @@ const handleCopy = () => {
         </div>
 
         {/* CENTER */}
-        <div>
+        <div className="min-w-0">
 
           {blog.image && (
             <img
@@ -247,12 +265,12 @@ const handleCopy = () => {
           )}
 
           {/* TOC */}
-          <div className="bg-gray-100 rounded-lg p-4 mb-6">
+          <div className="bg-gray-100 rounded-lg p-4 mb-6 min-w-0">
             <div
               className="flex justify-between cursor-pointer"
               onClick={() => setShowTOC(!showTOC)}
             >
-              <h3 className="font-semibold">Contents</h3>
+              <h2 className="font-semibold">Contents</h2>
               <span>{showTOC ? "▲" : "▼"}</span>
             </div>
 
@@ -267,7 +285,7 @@ const handleCopy = () => {
         block: "start",
       });
     }}
-    className="text-blue-600 hover:text-blue-800 text-left"
+    className="text-blue-600 hover:text-blue-800 text-left break-words"
   >
     {i + 1}. {h.text}
   </button>
@@ -278,11 +296,24 @@ const handleCopy = () => {
           </div>
 
           {/* CONTENT */}
-         <div className="space-y-6 leading-7 text-gray-800">
+         <div className="space-y-6 leading-7 text-gray-800 min-w-0 overflow-hidden break-words [&_a]:break-words">
   {blog?.content?.map((block, i) => {
     
     // PARAGRAPH
     if (block.type === "paragraph") {
+      if (block.text === '<a href="https://plotpatta.com/plans" target="_blank" rel="noopener noreferrer">CTA Button: List Your Plot Now</a>') {
+        return (
+          <div key={i}>
+            <Button asChild className="bg-[#1F4B43] hover:bg-[#173830] text-white rounded-lg px-5 py-2">
+              <a href="https://plotpatta.com/plans" target="_blank" rel="noopener noreferrer">
+                List Your Plot Now
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </a>
+            </Button>
+          </div>
+        );
+      }
+
       return (
         <p
           key={i}
@@ -292,8 +323,29 @@ const handleCopy = () => {
             [&_a]:underline
             [&_a]:font-medium
             hover:[&_a]:text-blue-800
+            break-words
           "
         />
+      );
+    }
+
+    // CTA
+    if (block.type === "cta") {
+      return (
+        <div key={i} className="flex flex-wrap gap-3">
+          {block.buttons?.map((button, idx) => (
+            <Button
+              key={idx}
+              asChild
+              className="bg-[#1F4B43] hover:bg-[#173830] text-white rounded-lg px-5 py-2"
+            >
+              <a href={button.href} target="_blank" rel="noopener noreferrer">
+                {button.label}
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </a>
+            </Button>
+          ))}
+        </div>
       );
     }
 
@@ -302,7 +354,7 @@ const handleCopy = () => {
       return (
         <h2
           key={i}
-          id={`heading-${i}`}
+          id={block.anchorId || `heading-${i}`}
           className="text-2xl font-semibold mt-8 text-gray-900"
         >
           {block.text}
@@ -313,93 +365,135 @@ const handleCopy = () => {
     // SUBSECTION
 if (block.type === "subsection") {
 
-  // Check if we're inside the FAQ section
-  const isFAQ =
-    blog.content
-      .slice(0, i)
-      .some(
-        (item) =>
-          item.type === "heading" &&
-          item.text.toLowerCase() === "faqs"
-      );
+  if (isFAQSubsection(i)) {
+    if (i !== firstFAQSubsectionIndex) {
+      return null;
+    }
 
-  if (isFAQ) {
     return (
       <Accordion
         key={i}
         type="single"
         collapsible
-        className="border rounded-lg"
+        className="space-y-6"
       >
-        <AccordionItem value={`faq-${i}`}>
-          <AccordionTrigger className="text-left font-semibold">
-            {block.title}
-          </AccordionTrigger>
+        {faqSubsections.map((faq) => (
+          <AccordionItem
+            key={faq.index}
+            value={`faq-${faq.index}`}
+            className="border rounded-lg"
+          >
+            <AccordionTrigger className="text-left font-semibold">
+              {faq.title}
+            </AccordionTrigger>
 
-          <AccordionContent>
-            <p className="text-gray-700 leading-7">
-              {block.text}
-            </p>
-          </AccordionContent>
-        </AccordionItem>
+            <AccordionContent>
+              <p className="text-gray-700 leading-7">
+                {faq.text}
+              </p>
+            </AccordionContent>
+          </AccordionItem>
+        ))}
       </Accordion>
     );
   }
 
+  if (isTopLocationsBulletSubsection(i)) {
+    return (
+      <div key={i} className="border-l-4 border-blue-600 pl-4">
+        {block.title?.trim() && (
+          <p className="font-semibold text-gray-900">
+            {block.title}
+          </p>
+        )}
+
+        {block.text && (
+          <p
+            className="
+              text-gray-700
+              mt-1
+              [&_a]:text-blue-600
+              [&_a]:underline
+              [&_a]:font-medium
+              hover:[&_a]:text-blue-800
+              break-words
+            "
+            dangerouslySetInnerHTML={{ __html: block.text }}
+          />
+        )}
+      </div>
+    );
+  }
+
   return (
-    <div key={i} className="mt-6">
+    <div key={i} className="mt-6 min-w-0">
+      {block.level === "h2" ? (
+      <h2
+        id={block.anchorId || `heading-${i}`}
+        className="text-2xl font-semibold mt-8 text-gray-900"
+      >
+        {block.title}
+      </h2>
+      ) : (
       <h3
-        id={`heading-${i}`}
+        id={block.anchorId || `heading-${i}`}
         className="text-xl font-semibold text-gray-900"
       >
         {block.title}
       </h3>
+      )}
 
-      <p
-  className="
-    mt-2
-    text-gray-700
-    [&_a]:text-blue-600
-    [&_a]:underline
-    [&_a]:font-medium
-    hover:[&_a]:text-blue-800
-  "
-  dangerouslySetInnerHTML={{ __html: block.text }}
-/>
+      {block.text && (
+        <p
+          className="
+            mt-2
+            text-gray-700
+            [&_a]:text-blue-600
+            [&_a]:underline
+            [&_a]:font-medium
+            hover:[&_a]:text-blue-800
+            break-words
+          "
+          dangerouslySetInnerHTML={{ __html: block.text }}
+        />
+      )}
     </div>
   );
 }
 
     // IMAGE
     if (block.type === "image") {
-      return (
-        <figure key={i} className="my-8">
-          <img
-            src={block.src}
-            alt={block.alt || ""}
-            loading="lazy"
-            className="
-              w-full
-              rounded-xl
-              border
-              border-gray-200
-              shadow-sm
-            "
-          />
+  const isSignInImage = block.alt === "Sign in to PlotPatta";
 
-          {block.caption && (
-            <figcaption className="text-center text-sm text-gray-500 mt-3">
-              {block.caption}
-            </figcaption>
-          )}
-        </figure>
-      );
-    }
+  return (
+    <figure key={i} className="my-8">
+      <img
+        src={block.src}
+        alt={block.alt || ""}
+        loading="lazy"
+        className={`
+          rounded-xl
+          border
+          border-gray-200
+          shadow-sm
+          mx-auto
+          ${isSignInImage ? "w-auto max-w-md" : "w-full"}
+        `}
+      />
+
+      {block.caption && (
+        <figcaption className="text-center text-sm text-gray-500 mt-3">
+          {block.caption}
+        </figcaption>
+      )}
+    </figure>
+  );
+}
 
     // TABLE
     if (block.type === "table") {
       return (
-        <div key={i} className="overflow-x-auto my-8">
+        <div key={i} className="overflow-x-auto my-8 max-w-full">
           <table className="w-full border border-gray-200 rounded-lg overflow-hidden">
             <thead>
               <tr className="bg-blue-900 text-white">
@@ -445,9 +539,9 @@ if (block.type === "subsection") {
               key={idx}
               className="border-l-4 border-blue-600 pl-4"
             >
-              <h3 className="font-semibold text-gray-900">
+              <p className="font-semibold text-gray-900">
                 {item.title}
-              </h3>
+              </p>
 
               <p className="text-gray-700 mt-1">
                 {item.text}

@@ -1,18 +1,14 @@
-"use client";
-
-import { useNavigate } from '@/components/shared/navigation';
+import Link from "next/link";
 
 const BlogCard = ({ blog }) => {
-  const navigate = useNavigate();
-
   return (
-    <div
-      onClick={() => navigate(`/blogs/${blog.slug}`)}
+    <Link
+      href={`/blogs/${blog.slug}`}
       className="group cursor-pointer bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300"
     >
 
       {/* IMAGE */}
-      <div className="relative h-48 overflow-hidden">
+      <div className="relative aspect-[1550/600] overflow-hidden">
  <img
   src={blog.image}
   alt={blog.title}
@@ -32,17 +28,7 @@ const BlogCard = ({ blog }) => {
         {/* GRADIENT OVERLAY */}
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent"></div>
 
-        {/* TAGS ON IMAGE */}
-        <div className="absolute bottom-3 left-3 flex gap-2 flex-wrap">
-          {blog.tags?.slice(0, 2).map((tag, i) => (
-            <span
-              key={i}
-              className="text-xs bg-white/90 px-2 py-1 rounded text-gray-800 font-medium"
-            >
-              #{tag}
-            </span>
-          ))}
-        </div>
+        
       </div>
 
       {/* CONTENT */}
@@ -64,12 +50,8 @@ const BlogCard = ({ blog }) => {
         </p>
 
       </div>
-    </div>
+    </Link>
   );
 };
 
 export default BlogCard;
-
-
-
-

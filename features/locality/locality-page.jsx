@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { useParams } from "@/components/shared/navigation";
+import { Link, useParams } from "@/components/shared/navigation";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import localitiesData from "@/data/localities.json";
@@ -3191,7 +3191,12 @@ export const LocalityPage = () => {
               <div className="bg-green-600 rounded-lg shadow p-6 text-white text-center">
                 <h3 className="font-bold text-lg mb-2">List Your Property</h3>
                 <p className="text-sm mb-4">Reach thousands of buyers on PlotPatta</p>
-                <button className="bg-white text-green-700 px-6 py-2 rounded font-medium">Post Property Free</button>
+                <Link
+                  to="/plans"
+                  className="inline-block bg-white text-green-700 px-6 py-2 rounded font-medium"
+                >
+                  Post Property Free
+                </Link>
               </div>
             </div>
           </div>
