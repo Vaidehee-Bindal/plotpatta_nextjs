@@ -19,7 +19,6 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Button } from "@/components/ui/button";
-import { Helmet } from "react-helmet-async";
 
 
 
@@ -83,41 +82,6 @@ const SectionLoader = () => (
     <Loader2Icon className="w-6 h-6 animate-spin" />
   </div>
 );
-
-
-const citySEO = {
-  jaipur: {
-    title: "Buy Residential, Commercial Plots in Jaipur | Sell Plots Online",
-    description:
-      "#1 platform to buy and sell plots in Jaipur. Discover residential, commercial and industrial plots for sale or list your property online at the best prices.",
-  },
-  kota: {
-    title: "Buy & Sell Residential, Commercial and Industrial Plots in Kota",
-    description:
-      "#1 platform to buy and sell plots in Kota. Explore residential, industrial and commercial plots for sale at the best prices.",
-  },
-  jodhpur: {
-    title: "Buy & Sell Residential, Commercial and Industrial Plots in Jodhpur",
-    description:
-      "#1 platform to buy and sell plots in Jodhpur. Explore residential, industrial and commercial plots for sale at the best prices.",
-  },
-  ajmer: {
-    title: "Buy & Sell Residential, Commercial and Industrial Plots in Ajmer",
-    description:
-      "#1 platform to buy and sell plots in Ajmer. Explore residential, industrial and commercial plots for sale at the best prices.",
-  },
-  kishangarh: {
-    title: "Buy & Sell Residential, Commercial and Industrial Plots in Kishangarh",
-    description:
-      "#1 platform to buy and sell plots in Kishangarh. Explore residential, industrial and commercial plots for sale at the best prices.",
-  },
-  udaipur: {
-    title: "Buy & Sell Residential, Commercial and Industrial Plots in Udaipur",
-    description:
-      "#1 platform to buy and sell plots in Udaipur. Explore residential, industrial and commercial plots for sale at the best prices.",
-  },
-};
-
 
 
 const Landing = () => {
@@ -355,146 +319,6 @@ const handleSelect = (item) => {
   }
 };
 
-const currentCitySlug = (city || "jaipur").toLowerCase();
-const seo = citySEO[currentCitySlug] || citySEO["jaipur"];
-
-// helper removed: unused
-
-
-const canonicalUrl = `https://plotpatta.com${location.pathname}${location.search}`;
-
-const landingSchema = {
-  "@context": "https://schema.org",
-  "@graph": [
-
-    {
-  
- "@id": "https://plotpatta.com/#organization",
-  "@type": "Organization",
-  "name": "Plot Patta",
-  "alternateName": "PlotPatta",
-  "url": "https://plotpatta.com",
-  "logo": {
-    "@type": "ImageObject",
-    "url": "https://res.cloudinary.com/dz6qkksvj/image/upload/w_160,h_48,c_fill,f_auto,q_auto/v1776766391/plotpatta-logo-removebg-preview_tvxfvw.png",
-    "width": 600,
-    "height": 60
-  },
-  "image": "https://res.cloudinary.com/dz6qkksvj/image/upload/w_160,h_48,c_fill,f_auto,q_auto/v1776766391/plotpatta-logo-removebg-preview_tvxfvw.png",
-  "description": "PlotPatta is a real estate platform offering verified residential and industrial plot listings across Rajasthan, with price comparisons and locality insights.",
-  "sameAs": [
-    "https://www.instagram.com/plotpatta/",
-    "https://www.facebook.com/p/Plotpattacom-61575751906222/",
-    "https://www.youtube.com/@PlotPatta",
-    "https://x.com/Plotpattaindia",
-    "https://in.linkedin.com/company/plotpatta"
-  ],
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "Parshavnath Pleasant, F-902, Kunadi, Electricity Board Area, Girdharpura",
-    "addressLocality": "Kota",
-    "addressRegion": "Rajasthan",
-    "postalCode": "324008",
-    "addressCountry": "IN"
-  },
-  "telephone": "+91-8955665566",
-  "contactPoint": [
-    {
-      "@type": "ContactPoint",
-      "telephone": "+91-8955665566",
-      "contactType": "Customer Service",
-      "areaServed": "IN",
-      "availableLanguage": ["Hindi", "English"]
-    }
-  ]
-},
-{
-  
-  "@id": `${canonicalUrl}#realestateagent`,
-  "@type": "RealEstateAgent",
-  "name": "Plot Patta",
-  "url": canonicalUrl,
-  "parentOrganization": {
-    "@id": "https://plotpatta.com/#organization"
-  },
-
-  "logo": {
-    "@type": "ImageObject",
-    "url": "https://res.cloudinary.com/dz6qkksvj/image/upload/w_160,h_48,c_fill,f_auto,q_auto/v1776766391/plotpatta-logo-removebg-preview_tvxfvw.png",
-    "width": 600,
-    "height": 60
-  },
-    "image": "https://res.cloudinary.com/dz6qkksvj/image/upload/w_160,h_48,c_fill,f_auto,q_auto/v1776766391/plotpatta-logo-removebg-preview_tvxfvw.png",
-  "sameAs": [
-    "https://www.instagram.com/plotpatta/",
-    "https://www.facebook.com/p/Plotpattacom-61575751906222/",
-    "https://www.youtube.com/@PlotPatta",
-    "https://x.com/Plotpattaindia",
-    "https://in.linkedin.com/company/plotpatta"
-  ],
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "Parshavnath Pleasant, F-902, Kunadi, Electricity Board Area, Girdharpura",
-    "addressLocality": "Kota",
-    "addressRegion": "Rajasthan",
-    "postalCode": "324008",
-    "addressCountry": "IN"
-  },
-  "geo": {
-    "@type": "GeoCoordinates",
-    "latitude": "25.205699920654297",
-    "longitude": "75.83876037597656"
-  },
-  "telephone": "+91-8955665566",
-  "contactPoint": [
-    {
-      "@type": "ContactPoint",
-      "telephone": "+91-8955665566",
-      "contactType": "Customer Service",
-      "areaServed": "IN",
-      "availableLanguage": ["Hindi", "English"]
-    }
-  ],
-  "openingHoursSpecification": [
-    {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": [
-        "Monday",
-        "Tuesday",
-        "Wednesday",
-        "Thursday",
-        "Friday",
-        "Saturday"
-      ],
-      "opens": "10:00",
-      "closes": "19:00"
-    }
-  ],
-  "priceRange": "₹₹"
-},
-{
-  "@type": "WebSite",
-  "@id": "https://plotpatta.com/#website",
-  "name": "PlotPatta",
-  "url": "https://plotpatta.com",
-
-  "publisher": {
-    "@id": "https://plotpatta.com/#organization"
-  },
-
-  "potentialAction": {
-    "@type": "SearchAction",
-    "target": {
-      "@type": "EntryPoint",
-      "urlTemplate": "https://plotpatta.com/search?q={search_term_string}"
-    },
-    "query-input": "required name=search_term_string"
-  }
-}
-
-  ]
-};
-
 useEffect(() => {
   if (city === "jaipur") {
     navigate("/", { replace: true });
@@ -531,41 +355,6 @@ useEffect(() => {
 
   return (
     <>
-<Helmet prioritizeSeoTags defer={false} key={currentCitySlug}>
-  <title>{seo.title}</title>
-
-<link
-  rel="preload"
-  as="image"
-  href="https://res.cloudinary.com/dz6qkksvj/image/upload/f_auto,q_auto:best/v1781074852/Plotpatta-banner-2_3_p5lvzp.webp"
-/>
-<link
-  rel="preload"
-  as="image"
-  href="https://res.cloudinary.com/dz6qkksvj/image/upload/f_auto,q_auto:best/v1781074851/Plotpatta-Banner_3_ln8kmk.webp"
-/>
-
-  <meta
-    name="description"
-    content={seo.description}
-    data-react-helmet="true"
-  />
-
-  {/* ✅ OG */}
-  <meta property="og:title" content={seo.title} />
-  <meta property="og:description" content={seo.description} />
-  <meta property="og:url" content={canonicalUrl} />
-  <meta property="og:type" content="website" />
-
-  {/* ✅ Canonical */}
-  <link rel="canonical" href={canonicalUrl} />
-
-  {/* ✅ Schema */}
-  <script type="application/ld+json">
-    {JSON.stringify(landingSchema)}
-  </script>
-</Helmet>
-
       {/* ================= HERO ================= */}
        <div>
 <div

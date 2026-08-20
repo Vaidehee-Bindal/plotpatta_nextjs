@@ -947,7 +947,7 @@ const formatPrice = (price) => {
             </div>
           </div>
 
-          <button className="mt-4 w-full  text-white py-2 rounded text-sm">
+          <div className="mt-4 w-full text-white py-2 rounded text-sm">
             {user?.id !== job?.user_id && (
               <ApplyJobDrawer
                 job={job}
@@ -962,7 +962,7 @@ const formatPrice = (price) => {
                 }}
               />
             )}
-          </button>
+          </div>
         </div>
       </div>
 

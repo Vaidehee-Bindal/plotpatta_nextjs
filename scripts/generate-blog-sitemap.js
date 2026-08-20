@@ -12,7 +12,7 @@ const BLOG_JSON = path.join(
 
 const OUTPUT = path.join(
   __dirname,
-  "../public/blog-sitemap.xml"
+  "../public/blogs-sitemap.xml"
 );
 
 const SITE_URL = "https://plotpatta.com";
@@ -39,5 +39,5 @@ ${blogs
 fs.writeFileSync(OUTPUT, xml);
 
 console.log(
-  `Generated blog-sitemap.xml with ${blogs.length} blog URLs`
+  `Generated blogs-sitemap.xml with ${blogs.length} blog URLs`
 );

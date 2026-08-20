@@ -1,17 +1,32 @@
 import { createPageMetadata } from "@/lib/metadata";
+import { getHomeSeo, getLandingSchema, SEO_IMAGE, SITE_URL } from "@/lib/seo";
 
 export function generateMetadata() {
+  const seo = getHomeSeo("jaipur");
+
   return createPageMetadata({
-    title: "Buy and Sell Plots in Jaipur",
-    description: "Discover verified residential, commercial, and industrial plots with PlotPatta.",
+    title: seo.title,
+    description: seo.description,
     path: "/",
+    images: [SEO_IMAGE],
+    type: "website",
   });
 }
 
 import LandingPage from "@/features/home/landing-page";
 
 export default function Page() {
-  return <LandingPage />;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(getLandingSchema(SITE_URL)),
+        }}
+      />
+      <LandingPage />
+    </>
+  );
 }
 
 

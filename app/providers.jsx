@@ -1,7 +1,6 @@
 "use client";
 
 import { ClerkProvider } from "@/components/shared/clerk";
-import { HelmetProvider } from "react-helmet-async";
 import { Toaster } from "react-hot-toast";
 import { useEffect } from "react";
 import ReactGA from "react-ga4";
@@ -19,11 +18,9 @@ export default function Providers({ children }) {
       signUpFallbackRedirectUrl="/onboarding"
       signInFallbackRedirectUrl="/"
     >
-      <HelmetProvider>
-        <Toaster position="center" reverseOrder={false} />
-        <WhatsAppButton />
-        {children}
-      </HelmetProvider>
+      <Toaster position="center" reverseOrder={false} />
+      <WhatsAppButton />
+      {children}
     </ClerkProvider>
   );
 }

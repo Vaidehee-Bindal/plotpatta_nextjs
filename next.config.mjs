@@ -16,6 +16,7 @@ const nextConfig = {
     return [
       { source: "/aboutus", destination: "/about", permanent: true },
       { source: "/contact-us", destination: "/contact", permanent: true },
+      { source: "/jaipur", destination: "/", permanent: true },
       // Make plural `/properties` the canonical path used across the app
       { source: "/property", destination: "/properties", permanent: true },
       {
@@ -56,5 +57,4 @@ const nextConfig = {
 };
 
 export default nextConfig;
-
 
