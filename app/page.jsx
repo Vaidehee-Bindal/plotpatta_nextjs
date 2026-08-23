@@ -1,6 +1,5 @@
 import { createPageMetadata } from "@/lib/metadata";
 import {
-  getBasicLandingSchema,
   getHomeSeo,
   getLandingSchema,
   SEO_IMAGE,
@@ -24,12 +23,6 @@ import LandingPage from "@/features/home/landing-page";
 export default function Page() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(getBasicLandingSchema(SITE_URL)),
-        }}
-      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

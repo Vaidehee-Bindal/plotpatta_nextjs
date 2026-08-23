@@ -21,7 +21,13 @@ import { Suspense } from "react";
 
 import Providers from "./providers";
 import AppLayout from "@/components/layout/app-layout";
-import { HOME_BANNER_PRELOADS, LOGO_IMAGE, SEO_IMAGE } from "@/lib/seo";
+import {
+  getBasicLandingSchema,
+  HOME_BANNER_PRELOADS,
+  LOGO_IMAGE,
+  SEO_IMAGE,
+  SITE_URL,
+} from "@/lib/seo";
 
 export const metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://plotpatta.com"),
@@ -63,6 +69,12 @@ export default function RootLayout({ children }) {
         <link rel="dns-prefetch" href="//res.cloudinary.com" />
         <link rel="dns-prefetch" href="//api.plotpatta.com" />
         <link rel="dns-prefetch" href="//clerk.plotpatta.com" />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(getBasicLandingSchema(SITE_URL)),
+          }}
+        />
       </head>
       <body>
         <Providers>

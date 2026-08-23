@@ -37,7 +37,7 @@ export default function Page() {
     "@context": "https://schema.org",
     "@type": "AboutPage",
     name: "About PlotPatta",
-    url: "https://plotpatta.com/about",
+    url: "https://plotpatta.com/aboutus",
     description: "Learn about PlotPatta and our mission to simplify plot buying and selling.",
   };
 
