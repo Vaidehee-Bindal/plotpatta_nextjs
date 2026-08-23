@@ -1,5 +1,11 @@
 import { createPageMetadata } from "@/lib/metadata";
-import { getHomeSeo, getLandingSchema, SEO_IMAGE, SITE_URL } from "@/lib/seo";
+import {
+  getBasicLandingSchema,
+  getHomeSeo,
+  getLandingSchema,
+  SEO_IMAGE,
+  SITE_URL,
+} from "@/lib/seo";
 
 export function generateMetadata() {
   const seo = getHomeSeo("jaipur");
@@ -21,7 +27,13 @@ export default function Page() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(getLandingSchema(SITE_URL)),
+          __html: JSON.stringify(getBasicLandingSchema(SITE_URL)),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(getLandingSchema(`${SITE_URL}/`)),
         }}
       />
       <LandingPage />
